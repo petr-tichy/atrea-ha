@@ -1,0 +1,106 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {
+        "default": "mdi:state-machine"
+      },
+      "ventilation_level": {
+        "default": "mdi:fan"
+      },
+      "circulation_level": {
+        "default": "mdi:rotate-3d-variant"
+      },
+      "season": {
+        "default": "mdi:sun-snowflake-variant"
+      },
+      "heat_recovery_efficiency": {
+        "default": "mdi:heat-wave"
+      },
+      "active_alarms": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "regulation_type": {
+        "default": "mdi:tune"
+      },
+      "unit_clock": {
+        "default": "mdi:clock-outline"
+      },
+      "power_percent": {
+        "default": "mdi:fan"
+      }
+    },
+    "select": {
+      "mode": {
+        "default": "mdi:hvac"
+      },
+      "zone": {
+        "default": "mdi:floor-plan"
+      },
+      "power_level": {
+        "default": "mdi:fan-speed-2"
+      },
+      "power_pressure": {
+        "default": "mdi:fan-speed-2"
+      },
+      "season_mode": {
+        "default": "mdi:sun-snowflake-variant"
+      },
+      "mode_source": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "manual": "mdi:hand-back-right"
+        }
+      },
+      "power_source": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "manual": "mdi:hand-back-right"
+        }
+      },
+      "t_req_source": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "manual": "mdi:hand-back-right"
+        }
+      },
+      "zone_source": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "manual": "mdi:hand-back-right"
+        }
+      }
+    },
+    "number": {
+      "power_percent": {
+        "default": "mdi:fan"
+      },
+      "filter_period": {
+        "default": "mdi:air-filter"
+      }
+    },
+    "switch": {
+      "unit_lock": {
+        "default": "mdi:lock-open",
+        "state": {
+          "on": "mdi:lock"
+        }
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "default": "mdi:clock-check-outline"
+      },
+      "reset_alarm": {
+        "default": "mdi:alarm-light-off-outline"
+      }
+    },
+    "binary_sensor": {
+      "water_pump": {
+        "default": "mdi:pump"
+      },
+      "heating_valve": {
+        "default": "mdi:valve"
+      }
+    }
+  }
+}

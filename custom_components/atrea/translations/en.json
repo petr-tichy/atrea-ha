@@ -1,0 +1,441 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Atrea RD5",
+        "description": "Only one client can hold the unit's Modbus TCP connection at a time. Stop FHEM and any `modbus:` YAML hub that talks to the unit before you continue.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the unit's Modbus TCP interface.",
+          "port": "TCP port, 502 unless you forward it elsewhere.",
+          "unit_id": "Modbus unit ID, 1 on a unit that has not been changed."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Atrea RD5",
+        "description": "Change where the unit is reached, for example after it got a new IP address.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the unit's Modbus TCP interface.",
+          "port": "TCP port, 502 unless you forward it elsewhere.",
+          "unit_id": "Modbus unit ID, 1 on a unit that has not been changed."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the unit: {error}",
+      "not_an_rd5": "The device answered, but not like an Atrea RD5. Check the unit ID."
+    },
+    "abort": {
+      "already_configured": "This unit is already configured",
+      "reconfigure_successful": "Reconfiguration was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling intervals",
+        "description": "Every request to the unit takes a fraction of a second (about a quarter of a second on a slow link). The fast poll is 8 requests and the slow poll 9.",
+        "data": {
+          "fast_interval": "Fast poll interval",
+          "slow_interval": "Slow poll interval"
+        },
+        "data_description": {
+          "fast_interval": "Seconds between reads of temperatures, air flows, outputs and the control state.",
+          "slow_interval": "Seconds between reads of settings and diagnostic values."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "t_oda": {
+        "name": "Outdoor air temperature"
+      },
+      "t_sup": {
+        "name": "Supply air temperature"
+      },
+      "t_eta": {
+        "name": "Extract air temperature"
+      },
+      "t_eha": {
+        "name": "Exhaust air temperature"
+      },
+      "t_ida": {
+        "name": "Indoor air temperature"
+      },
+      "t_diff": {
+        "name": "Outdoor-indoor temperature difference"
+      },
+      "t_ch": {
+        "name": "T-Ch"
+      },
+      "co2_in1": {
+        "name": "CO2 (input IN1)"
+      },
+      "co2_in2": {
+        "name": "CO2 (input IN2)"
+      },
+      "v_sup": {
+        "name": "Supply air flow"
+      },
+      "v_eta": {
+        "name": "Extract air flow"
+      },
+      "v_oda": {
+        "name": "Outdoor air flow"
+      },
+      "v_sup_req": {
+        "name": "Supply air flow requested"
+      },
+      "v_eta_req": {
+        "name": "Extract air flow requested"
+      },
+      "v_oda_req": {
+        "name": "Outdoor air flow requested"
+      },
+      "heat_recovery_efficiency": {
+        "name": "Heat recovery efficiency"
+      },
+      "status": {
+        "name": "Forced state",
+        "state": {
+          "none": "None",
+          "start_up": "Start-up",
+          "run_on": "Run-on",
+          "d1": "Digital input D1",
+          "d2": "Digital input D2",
+          "d3": "Digital input D3",
+          "d4": "Digital input D4",
+          "in1": "Analogue input IN1",
+          "in2": "Analogue input IN2",
+          "k1_in1": "Module 1 input IN1",
+          "k1_in2": "Module 1 input IN2",
+          "k1_in3": "Module 1 input IN3",
+          "k1_in4": "Module 1 input IN4",
+          "k2_in1": "Module 2 input IN1",
+          "k2_in2": "Module 2 input IN2",
+          "k2_in3": "Module 2 input IN3",
+          "k2_in4": "Module 2 input IN4",
+          "k1_tr1": "Module 1 temperature sensor TR1",
+          "k1_tr2": "Module 1 temperature sensor TR2",
+          "k1_tr3": "Module 1 temperature sensor TR3",
+          "k1_tr4": "Module 1 temperature sensor TR4",
+          "k1_tr5": "Module 1 temperature sensor TR5",
+          "k2_tr1": "Module 2 temperature sensor TR1",
+          "k2_tr2": "Module 2 temperature sensor TR2",
+          "k2_tr3": "Module 2 temperature sensor TR3",
+          "k2_tr4": "Module 2 temperature sensor TR4",
+          "k2_tr5": "Module 2 temperature sensor TR5"
+        }
+      },
+      "ventilation_level": {
+        "name": "Ventilation level"
+      },
+      "circulation_level": {
+        "name": "Circulation level"
+      },
+      "power_percent": {
+        "name": "Power"
+      },
+      "season": {
+        "name": "Season",
+        "state": {
+          "heating": "Heating",
+          "non_heating": "Non-heating"
+        }
+      },
+      "sb_plus": {
+        "name": "SB plus output"
+      },
+      "sb_minus": {
+        "name": "SB minus output"
+      },
+      "fan_m1_output": {
+        "name": "Fan M1 output voltage"
+      },
+      "fan_m2_output": {
+        "name": "Fan M2 output voltage"
+      },
+      "heating_output": {
+        "name": "Heating output voltage (SA2)"
+      },
+      "cooling_output": {
+        "name": "Cooling output voltage (DA1)"
+      },
+      "in1": {
+        "name": "Input IN1 voltage"
+      },
+      "in2": {
+        "name": "Input IN2 voltage"
+      },
+      "dp1": {
+        "name": "Pressure sensor DP1 voltage"
+      },
+      "dp2": {
+        "name": "Pressure sensor DP2 voltage"
+      },
+      "dp3": {
+        "name": "Pressure sensor DP3 voltage"
+      },
+      "t_oda_avg": {
+        "name": "Outdoor air temperature average"
+      },
+      "tu1": {
+        "name": "Sensor TU1 temperature"
+      },
+      "tu2": {
+        "name": "Sensor TU2 temperature"
+      },
+      "tea": {
+        "name": "Sensor TEa temperature"
+      },
+      "teb": {
+        "name": "Sensor TEb temperature"
+      },
+      "ta2": {
+        "name": "Sensor TA2 temperature"
+      },
+      "t_cp": {
+        "name": "Sensor T-CP temperature"
+      },
+      "regulation_type": {
+        "name": "Regulation type",
+        "state": {
+          "direct": "Direct",
+          "constant_flow": "Constant flow",
+          "constant_pressure": "Constant pressure",
+          "inputs": "By IN1 and IN2",
+          "constant_flow_r5": "Constant flow (R_5 units)"
+        }
+      },
+      "unit_clock": {
+        "name": "Unit clock"
+      },
+      "active_alarms": {
+        "name": "Active alarms"
+      }
+    },
+    "binary_sensor": {
+      "fan_m1_running": {
+        "name": "Fan M1"
+      },
+      "fan_m2_running": {
+        "name": "Fan M2"
+      },
+      "heating_active": {
+        "name": "Heating"
+      },
+      "heat_pump_heating": {
+        "name": "Heat pump heating"
+      },
+      "heat_pump_running": {
+        "name": "Heat pump"
+      },
+      "cooling_active": {
+        "name": "Cooling"
+      },
+      "stp": {
+        "name": "STP contact"
+      },
+      "any_alarm": {
+        "name": "Alarm"
+      },
+      "any_warning": {
+        "name": "Warning"
+      },
+      "water_pump": {
+        "name": "Water circulation pump"
+      },
+      "heating_valve": {
+        "name": "Heating valve"
+      },
+      "zone_output_1": {
+        "name": "Zone output 1"
+      },
+      "zone_output_2": {
+        "name": "Zone output 2"
+      },
+      "digital_input_1": {
+        "name": "Digital input D1"
+      },
+      "digital_input_2": {
+        "name": "Digital input D2"
+      },
+      "digital_input_3": {
+        "name": "Digital input D3"
+      },
+      "digital_input_4": {
+        "name": "Digital input D4"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "off": "Off",
+          "auto": "Auto",
+          "ventilation": "Ventilation",
+          "ventilation_circulation": "Ventilation and circulation",
+          "circulation": "Circulation",
+          "night_precooling": "Night pre-cooling",
+          "distribution": "Distribution",
+          "overpressure": "Overpressure ventilation"
+        }
+      },
+      "zone": {
+        "name": "Zone",
+        "state": {
+          "sz1": "SZ1",
+          "sz2": "SZ2",
+          "sz1_sz2": "SZ1 and SZ2"
+        }
+      },
+      "power_level": {
+        "name": "Power",
+        "state": {
+          "off": "Off",
+          "v_min": "Ventilation minimum",
+          "v_norm": "Ventilation normal",
+          "v_max": "Ventilation maximum",
+          "c_min": "Circulation minimum",
+          "c_norm": "Circulation normal",
+          "c_max": "Circulation maximum",
+          "c_min_v_min": "Circulation minimum, ventilation minimum",
+          "c_min_v_norm": "Circulation minimum, ventilation normal",
+          "c_min_v_max": "Circulation minimum, ventilation maximum",
+          "c_norm_v_min": "Circulation normal, ventilation minimum",
+          "c_norm_v_norm": "Circulation normal, ventilation normal",
+          "c_norm_v_max": "Circulation normal, ventilation maximum",
+          "c_max_v_min": "Circulation maximum, ventilation minimum",
+          "c_max_v_norm": "Circulation maximum, ventilation normal",
+          "c_max_v_max": "Circulation maximum, ventilation maximum"
+        }
+      },
+      "power_pressure": {
+        "name": "Power",
+        "state": {
+          "night": "Night",
+          "day": "Day"
+        }
+      },
+      "season_mode": {
+        "name": "Season switching",
+        "state": {
+          "heating": "Heating (fixed)",
+          "non_heating": "Non-heating (fixed)",
+          "auto_t_oda": "Automatic (T-TODA)",
+          "auto_t_oda_plus": "Automatic (T-TODA+)"
+        }
+      },
+      "mode_source": {
+        "name": "Mode control",
+        "state": {
+          "manual": "Manual",
+          "weekly": "Weekly program",
+          "temporary": "Temporary override"
+        }
+      },
+      "power_source": {
+        "name": "Power control",
+        "state": {
+          "manual": "Manual",
+          "weekly": "Weekly program",
+          "temporary": "Temporary override"
+        }
+      },
+      "t_req_source": {
+        "name": "Target temperature control",
+        "state": {
+          "manual": "Manual",
+          "weekly": "Weekly program",
+          "temporary": "Temporary override"
+        }
+      },
+      "zone_source": {
+        "name": "Zone control",
+        "state": {
+          "manual": "Manual",
+          "weekly": "Weekly program",
+          "temporary": "Temporary override"
+        }
+      }
+    },
+    "number": {
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "power_percent": {
+        "name": "Power"
+      },
+      "t_ch_diff": {
+        "name": "T-Ch diff"
+      },
+      "t_ch_offset": {
+        "name": "T-Ch offset"
+      },
+      "t_sup_max": {
+        "name": "Maximum supply air temperature"
+      },
+      "t_bival": {
+        "name": "Bivalence temperature"
+      },
+      "season_temp": {
+        "name": "Season switching temperature"
+      },
+      "filter_period": {
+        "name": "Filter change period"
+      }
+    },
+    "switch": {
+      "unit_lock": {
+        "name": "Unit lock"
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "name": "Synchronize clock"
+      },
+      "reset_alarm": {
+        "name": "Reset alarms"
+      }
+    }
+  },
+  "exceptions": {
+    "unit_unreachable": {
+      "message": "The unit does not answer"
+    },
+    "modbus_error": {
+      "message": "The unit refused a request: {error}"
+    },
+    "no_component_answered": {
+      "message": "The unit answered none of the requests of this poll"
+    },
+    "control_not_available": {
+      "message": "This cannot be changed with the unit's current configuration: {error}"
+    },
+    "unexpected_device_value": {
+      "message": "The unit reported a value this integration does not know, so nothing was written: {error}"
+    },
+    "invalid_value": {
+      "message": "The unit does not accept this value: {error}"
+    },
+    "write_failed": {
+      "message": "Writing to the unit failed: {error}"
+    },
+    "unit_time_zone_unknown": {
+      "message": "The unit's time-zone setting ({value}) is not in the table of the PDF, so its local time is unknown"
+    },
+    "link_conflict": {
+      "message": "The unit's address is already in use with different connection settings: {error}"
+    }
+  }
+}

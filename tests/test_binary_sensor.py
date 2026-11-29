@@ -1,0 +1,112 @@
+"""Binary sensors: states from the live snapshot, and what turns each one on."""
+
+from __future__ import annotations
+
+import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from homeassistant.const import STATE_OFF, STATE_ON
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.entity_registry import RegistryEntryDisabler
+
+from .conftest import entity_id
+from .fake_unit import FakeUnit
+
+ENABLED = (
+    "fan_m1_running",
+    "fan_m2_running",
+    "heating_active",
+    "heat_pump_heating",
+    "heat_pump_running",
+    "cooling_active",
+    "stp",
+    "any_alarm",
+    "any_warning",
+)
+
+
+def value(hass: HomeAssistant, entry: MockConfigEntry, key: str) -> str:
+    found = hass.states.get(entity_id(hass, entry, "binary_sensor", key))
+    assert found is not None, key
+    return found.state
+
+
+async def refresh(hass: HomeAssistant, entry: MockConfigEntry, group: str = "fast") -> None:
+    await getattr(entry.runtime_data, group).async_refresh()
+    await hass.async_block_till_done()
+
+
+async def test_everything_is_off_on_the_live_unit(
+    hass: HomeAssistant, setup: MockConfigEntry
+) -> None:
+    for key in ENABLED:
+        assert value(hass, setup, key) == STATE_OFF, key  # STP: D10204 is 1, FHEM inverted it
+
+
+async def test_raw_relays_and_inputs_are_off_by_default(
+    hass: HomeAssistant, setup: MockConfigEntry
+) -> None:
+    registry = er.async_get(hass)
+    for key in ("water_pump", "heating_valve", "zone_output_1", "digital_input_1"):
+        entry = registry.async_get(entity_id(hass, setup, "binary_sensor", key))
+        assert entry is not None
+        assert entry.disabled_by is RegistryEntryDisabler.INTEGRATION, key
+
+
+@pytest.mark.parametrize(
+    ("key", "space", "address", "set_to"),
+    [
+        ("fan_m1_running", "holding", 10200, 1001),  # above 1 V
+        ("fan_m2_running", "holding", 10201, 5000),
+        ("heating_active", "holding", 10203, 1),  # SA2 > 0
+        ("heat_pump_heating", "coil", 10215, True),  # SE
+        ("heat_pump_running", "holding", 10205, 30000),  # SB+ > 0
+        ("heat_pump_running", "holding", 10205, 65534),  # permanently on
+        ("stp", "discrete", 10204, False),  # inverted
+    ],
+)
+async def test_flags_turn_on(
+    hass: HomeAssistant,
+    setup: MockConfigEntry,
+    unit: FakeUnit,
+    key: str,
+    space: str,
+    address: int,
+    set_to: int | bool,
+) -> None:
+    getattr(unit, space)[address] = set_to
+    await refresh(hass, setup)
+    assert value(hass, setup, key) == STATE_ON
+
+
+async def test_fan_at_exactly_one_volt_is_not_running(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    unit.holding[10200] = 1000  # the PDF: running when above 1000
+    await refresh(hass, setup)
+    assert value(hass, setup, "fan_m1_running") == STATE_OFF
+
+
+async def test_cooling_needs_the_output_as_well(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    unit.coil[10216] = True  # SC alone is not cooling
+    await refresh(hass, setup)
+    assert value(hass, setup, "cooling_active") == STATE_OFF
+    unit.holding[10207] = 4000  # DA1 > 0 as well
+    await refresh(hass, setup)
+    assert value(hass, setup, "cooling_active") == STATE_ON
+
+
+async def test_alarm_and_warning_are_separate(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    unit.discrete[11122] = True  # warning: clogged filter
+    await refresh(hass, setup, "alarms")
+    assert value(hass, setup, "any_warning") == STATE_ON
+    assert value(hass, setup, "any_alarm") == STATE_OFF
+
+    unit.discrete[11100] = True  # alarm: unit overheating
+    await refresh(hass, setup, "alarms")
+    assert value(hass, setup, "any_alarm") == STATE_ON

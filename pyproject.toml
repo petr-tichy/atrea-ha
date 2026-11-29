@@ -1,0 +1,24 @@
+[project]
+name = "atrea-ha"
+version = "0.1.0"
+description = "Home Assistant integration for the Atrea RD5 ventilation unit"
+requires-python = ">=3.14"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p ha_first -p no:cacheprovider -p no:sugar"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["custom_components/atrea/atrea_modbus"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+combine-as-imports = true
+known-first-party = ["homeassistant", "custom_components"]

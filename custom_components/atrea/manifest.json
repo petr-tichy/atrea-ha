@@ -1,0 +1,15 @@
+{
+  "domain": "atrea",
+  "name": "Atrea RD5",
+  "codeowners": [],
+  "config_flow": true,
+  "connectivity": ["modbus"],
+  "dependencies": ["modbus"],
+  "documentation": "https://github.com/OWNER/atrea-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/OWNER/atrea-ha/issues",
+  "loggers": ["custom_components.atrea", "modbus_connection", "tmodbus"],
+  "requirements": [],
+  "version": "0.1.0"
+}
