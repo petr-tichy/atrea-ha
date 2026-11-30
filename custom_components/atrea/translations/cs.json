@@ -110,7 +110,7 @@
         "state": {
           "none": "Žádný",
           "start_up": "Náběh",
-          "run_on": "Doběh",
+          "run_down": "Doběh",
           "d1": "Digitální vstup D1",
           "d2": "Digitální vstup D2",
           "d3": "Digitální vstup D3",

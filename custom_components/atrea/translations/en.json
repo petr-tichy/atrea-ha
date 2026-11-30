@@ -110,7 +110,7 @@
         "state": {
           "none": "None",
           "start_up": "Start-up",
-          "run_on": "Run-down",
+          "run_down": "Run-down",
           "d1": "Digital input D1",
           "d2": "Digital input D2",
           "d3": "Digital input D3",

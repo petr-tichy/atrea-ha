@@ -176,7 +176,7 @@ class ForcedState(IntEnum):
 
     NONE = 0
     START_UP = 1
-    RUN_ON = 2
+    RUN_DOWN = 2
     D1 = 3
     D2 = 4
     D3 = 5
