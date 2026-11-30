@@ -1,0 +1,441 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Atrea RD5",
+        "description": "Spojení Modbus TCP s jednotkou může mít v jednu chvíli jen jeden klient. Než budete pokračovat, zastavte FHEM a každý `modbus:` YAML hub, který s jednotkou komunikuje.",
+        "data": {
+          "host": "Hostitel",
+          "port": "Port",
+          "unit_id": "Adresa jednotky"
+        },
+        "data_description": {
+          "host": "Název hostitele nebo IP adresa rozhraní Modbus TCP jednotky.",
+          "port": "TCP port, 502, pokud jej nepřesměrováváte jinam.",
+          "unit_id": "Adresa jednotky Modbus, u neměněné jednotky 1."
+        }
+      },
+      "reconfigure": {
+        "title": "Změna nastavení Atrea RD5",
+        "description": "Změňte, kde je jednotka dostupná, například poté, co dostala novou IP adresu.",
+        "data": {
+          "host": "Hostitel",
+          "port": "Port",
+          "unit_id": "Adresa jednotky"
+        },
+        "data_description": {
+          "host": "Název hostitele nebo IP adresa rozhraní Modbus TCP jednotky.",
+          "port": "TCP port, 502, pokud jej nepřesměrováváte jinam.",
+          "unit_id": "Adresa jednotky Modbus, u neměněné jednotky 1."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit k jednotce: {error}",
+      "not_an_rd5": "Zařízení odpovědělo, ale ne jako Atrea RD5. Zkontrolujte adresu jednotky."
+    },
+    "abort": {
+      "already_configured": "Tato jednotka je již nastavena",
+      "reconfigure_successful": "Změna nastavení proběhla úspěšně"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervaly čtení",
+        "description": "Každý dotaz na jednotku trvá zlomek sekundy (na pomalém spojení asi čtvrt sekundy). Rychlé čtení má 8 dotazů a pomalé 9.",
+        "data": {
+          "fast_interval": "Interval rychlého čtení",
+          "slow_interval": "Interval pomalého čtení"
+        },
+        "data_description": {
+          "fast_interval": "Sekundy mezi čteními teplot, průtoků, výstupů a stavu řízení.",
+          "slow_interval": "Sekundy mezi čteními nastavení a diagnostických hodnot."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "t_oda": {
+        "name": "Teplota venkovního vzduchu"
+      },
+      "t_sup": {
+        "name": "Teplota přívodního vzduchu"
+      },
+      "t_eta": {
+        "name": "Teplota odváděného vzduchu"
+      },
+      "t_eha": {
+        "name": "Teplota odpadního vzduchu"
+      },
+      "t_ida": {
+        "name": "Vnitřní teplota"
+      },
+      "t_diff": {
+        "name": "Rozdíl venkovní a vnitřní teploty"
+      },
+      "t_ch": {
+        "name": "T-Ch"
+      },
+      "co2_in1": {
+        "name": "CO2 (vstup IN1)"
+      },
+      "co2_in2": {
+        "name": "CO2 (vstup IN2)"
+      },
+      "v_sup": {
+        "name": "Průtok přívodního vzduchu"
+      },
+      "v_eta": {
+        "name": "Průtok odváděného vzduchu"
+      },
+      "v_oda": {
+        "name": "Průtok venkovního vzduchu"
+      },
+      "v_sup_req": {
+        "name": "Požadovaný průtok přívodního vzduchu"
+      },
+      "v_eta_req": {
+        "name": "Požadovaný průtok odváděného vzduchu"
+      },
+      "v_oda_req": {
+        "name": "Požadovaný průtok venkovního vzduchu"
+      },
+      "heat_recovery_efficiency": {
+        "name": "Účinnost rekuperace"
+      },
+      "status": {
+        "name": "Vnucený stav",
+        "state": {
+          "none": "Žádný",
+          "start_up": "Náběh",
+          "run_on": "Doběh",
+          "d1": "Digitální vstup D1",
+          "d2": "Digitální vstup D2",
+          "d3": "Digitální vstup D3",
+          "d4": "Digitální vstup D4",
+          "in1": "Analogový vstup IN1",
+          "in2": "Analogový vstup IN2",
+          "k1_in1": "Modul 1 vstup IN1",
+          "k1_in2": "Modul 1 vstup IN2",
+          "k1_in3": "Modul 1 vstup IN3",
+          "k1_in4": "Modul 1 vstup IN4",
+          "k2_in1": "Modul 2 vstup IN1",
+          "k2_in2": "Modul 2 vstup IN2",
+          "k2_in3": "Modul 2 vstup IN3",
+          "k2_in4": "Modul 2 vstup IN4",
+          "k1_tr1": "Modul 1 čidlo teploty TR1",
+          "k1_tr2": "Modul 1 čidlo teploty TR2",
+          "k1_tr3": "Modul 1 čidlo teploty TR3",
+          "k1_tr4": "Modul 1 čidlo teploty TR4",
+          "k1_tr5": "Modul 1 čidlo teploty TR5",
+          "k2_tr1": "Modul 2 čidlo teploty TR1",
+          "k2_tr2": "Modul 2 čidlo teploty TR2",
+          "k2_tr3": "Modul 2 čidlo teploty TR3",
+          "k2_tr4": "Modul 2 čidlo teploty TR4",
+          "k2_tr5": "Modul 2 čidlo teploty TR5"
+        }
+      },
+      "ventilation_level": {
+        "name": "Výkon větrání"
+      },
+      "circulation_level": {
+        "name": "Výkon cirkulace"
+      },
+      "power_percent": {
+        "name": "Výkon"
+      },
+      "season": {
+        "name": "Sezóna",
+        "state": {
+          "heating": "Topná",
+          "non_heating": "Netopná"
+        }
+      },
+      "sb_plus": {
+        "name": "Výstup SB plus"
+      },
+      "sb_minus": {
+        "name": "Výstup SB minus"
+      },
+      "fan_m1_output": {
+        "name": "Napětí výstupu M1 ventilátoru"
+      },
+      "fan_m2_output": {
+        "name": "Napětí výstupu M2 ventilátoru"
+      },
+      "electric_heater_output": {
+        "name": "Napětí elektrického ohřívače (SA2)"
+      },
+      "heat_pump_output": {
+        "name": "Výkon tepelného čerpadla (DA1)"
+      },
+      "in1": {
+        "name": "Napětí vstupu IN1"
+      },
+      "in2": {
+        "name": "Napětí vstupu IN2"
+      },
+      "dp1": {
+        "name": "Napětí tlakového čidla DP1"
+      },
+      "dp2": {
+        "name": "Napětí tlakového čidla DP2"
+      },
+      "dp3": {
+        "name": "Napětí tlakového čidla DP3"
+      },
+      "t_oda_avg": {
+        "name": "T-ODA průměrná"
+      },
+      "tu1": {
+        "name": "Teplota čidla TU1"
+      },
+      "tu2": {
+        "name": "Teplota čidla TU2"
+      },
+      "tea": {
+        "name": "Teplota čidla TEa"
+      },
+      "teb": {
+        "name": "Teplota čidla TEb"
+      },
+      "ta2": {
+        "name": "Teplota čidla TA2"
+      },
+      "t_cp": {
+        "name": "Teplota čidla T-CP"
+      },
+      "regulation_type": {
+        "name": "Regulace M1/M2",
+        "state": {
+          "direct": "Přímá",
+          "constant_flow": "Konstantní průtok",
+          "constant_pressure": "Konstantní tlak",
+          "inputs": "Dle IN1 a IN2",
+          "constant_flow_r5": "Konstantní průtok (jednotky R_5)"
+        }
+      },
+      "unit_clock": {
+        "name": "Čas jednotky"
+      },
+      "active_alarms": {
+        "name": "Aktivní alarmy"
+      }
+    },
+    "binary_sensor": {
+      "fan_m1_running": {
+        "name": "Ventilátor M1"
+      },
+      "fan_m2_running": {
+        "name": "Ventilátor M2"
+      },
+      "electric_heater": {
+        "name": "Elektrický ohřívač"
+      },
+      "heat_pump_heating": {
+        "name": "Topení tepelným čerpadlem"
+      },
+      "heat_pump_running": {
+        "name": "Tepelné čerpadlo"
+      },
+      "heat_pump_cooling": {
+        "name": "Chlazení tepelným čerpadlem"
+      },
+      "stp": {
+        "name": "STP kontakt"
+      },
+      "any_alarm": {
+        "name": "Alarm"
+      },
+      "any_warning": {
+        "name": "Varování"
+      },
+      "water_pump": {
+        "name": "Oběhové čerpadlo"
+      },
+      "heating_valve": {
+        "name": "Ventil topení"
+      },
+      "zone_output_1": {
+        "name": "Výstup SZ1"
+      },
+      "zone_output_2": {
+        "name": "Výstup SZ2"
+      },
+      "digital_input_1": {
+        "name": "Digitální vstup D1"
+      },
+      "digital_input_2": {
+        "name": "Digitální vstup D2"
+      },
+      "digital_input_3": {
+        "name": "Digitální vstup D3"
+      },
+      "digital_input_4": {
+        "name": "Digitální vstup D4"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Režim",
+        "state": {
+          "off": "Vypnuto",
+          "auto": "Automat",
+          "ventilation": "Větrání",
+          "ventilation_circulation": "Větrání s cirkulací",
+          "circulation": "Cirkulace",
+          "night_precooling": "Noční předchlazení",
+          "disbalance": "Rozvážení",
+          "overpressure": "Přetlakové větrání"
+        }
+      },
+      "zone": {
+        "name": "Zóna",
+        "state": {
+          "sz1": "SZ1",
+          "sz2": "SZ2",
+          "sz1_sz2": "SZ1 a SZ2"
+        }
+      },
+      "power_level": {
+        "name": "Výkon",
+        "state": {
+          "off": "Vypnuto",
+          "v_min": "Větrání minimum",
+          "v_norm": "Větrání normál",
+          "v_max": "Větrání maximum",
+          "c_min": "Cirkulace minimum",
+          "c_norm": "Cirkulace normál",
+          "c_max": "Cirkulace maximum",
+          "c_min_v_min": "Cirkulace minimum, větrání minimum",
+          "c_min_v_norm": "Cirkulace minimum, větrání normál",
+          "c_min_v_max": "Cirkulace minimum, větrání maximum",
+          "c_norm_v_min": "Cirkulace normál, větrání minimum",
+          "c_norm_v_norm": "Cirkulace normál, větrání normál",
+          "c_norm_v_max": "Cirkulace normál, větrání maximum",
+          "c_max_v_min": "Cirkulace maximum, větrání minimum",
+          "c_max_v_norm": "Cirkulace maximum, větrání normál",
+          "c_max_v_max": "Cirkulace maximum, větrání maximum"
+        }
+      },
+      "power_pressure": {
+        "name": "Výkon",
+        "state": {
+          "night": "Noc",
+          "day": "Den"
+        }
+      },
+      "season_mode": {
+        "name": "Přepnutí TS/NTS",
+        "state": {
+          "heating": "Topná (pevně)",
+          "non_heating": "Netopná (pevně)",
+          "auto_t_oda": "Automaticky (T-TODA)",
+          "auto_t_oda_plus": "Automaticky (T-TODA+)"
+        }
+      },
+      "mode_source": {
+        "name": "Řízení režimu",
+        "state": {
+          "manual": "Ruční",
+          "weekly": "Týdenní program",
+          "temporary": "Dočasné"
+        }
+      },
+      "power_source": {
+        "name": "Řízení výkonu",
+        "state": {
+          "manual": "Ruční",
+          "weekly": "Týdenní program",
+          "temporary": "Dočasné"
+        }
+      },
+      "t_req_source": {
+        "name": "Řízení požadované teploty",
+        "state": {
+          "manual": "Ruční",
+          "weekly": "Týdenní program",
+          "temporary": "Dočasné"
+        }
+      },
+      "zone_source": {
+        "name": "Řízení zóny",
+        "state": {
+          "manual": "Ruční",
+          "weekly": "Týdenní program",
+          "temporary": "Dočasné"
+        }
+      }
+    },
+    "number": {
+      "target_temperature": {
+        "name": "Požadovaná teplota"
+      },
+      "power_percent": {
+        "name": "Výkon"
+      },
+      "t_ch_diff": {
+        "name": "T-Ch diference"
+      },
+      "t_ch_offset": {
+        "name": "T-Ch posun"
+      },
+      "t_sup_max": {
+        "name": "Maximální teplota přívodního vzduchu"
+      },
+      "t_bival": {
+        "name": "T bivalence"
+      },
+      "season_temp": {
+        "name": "Teplota TS/NTS"
+      },
+      "filter_period": {
+        "name": "Perioda výměny filtru"
+      }
+    },
+    "switch": {
+      "unit_lock": {
+        "name": "Zámek jednotky"
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "name": "Synchronizovat čas"
+      },
+      "reset_alarm": {
+        "name": "Reset alarmů"
+      }
+    }
+  },
+  "exceptions": {
+    "unit_unreachable": {
+      "message": "Jednotka neodpovídá"
+    },
+    "modbus_error": {
+      "message": "Jednotka odmítla požadavek: {error}"
+    },
+    "no_component_answered": {
+      "message": "Jednotka neodpověděla na žádný dotaz tohoto čtení"
+    },
+    "control_not_available": {
+      "message": "Při aktuální konfiguraci jednotky to nelze změnit: {error}"
+    },
+    "unexpected_device_value": {
+      "message": "Jednotka hlásí hodnotu, kterou tato integrace nezná, proto nebylo nic zapsáno: {error}"
+    },
+    "invalid_value": {
+      "message": "Jednotka tuto hodnotu nepřijímá: {error}"
+    },
+    "write_failed": {
+      "message": "Zápis do jednotky selhal: {error}"
+    },
+    "unit_time_zone_unknown": {
+      "message": "Nastavení časového pásma jednotky ({value}) není v tabulce v PDF, proto její místní čas není znám"
+    },
+    "link_conflict": {
+      "message": "Adresa jednotky se již používá s jiným nastavením spojení: {error}"
+    }
+  }
+}

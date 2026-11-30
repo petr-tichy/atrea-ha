@@ -106,11 +106,11 @@
         "name": "Heat recovery efficiency"
       },
       "status": {
-        "name": "Forced state",
+        "name": "Forced mode",
         "state": {
           "none": "None",
           "start_up": "Start-up",
-          "run_on": "Run-on",
+          "run_on": "Run-down",
           "d1": "Digital input D1",
           "d2": "Digital input D2",
           "d3": "Digital input D3",
@@ -287,8 +287,8 @@
           "ventilation_circulation": "Ventilation and circulation",
           "circulation": "Circulation",
           "night_precooling": "Night pre-cooling",
-          "distribution": "Distribution",
-          "overpressure": "Overpressure ventilation"
+          "disbalance": "Imbalance",
+          "overpressure": "Overpressure"
         }
       },
       "zone": {
@@ -340,7 +340,7 @@
         "name": "Mode control",
         "state": {
           "manual": "Manual",
-          "weekly": "Weekly program",
+          "weekly": "Schedule",
           "temporary": "Temporary override"
         }
       },
@@ -348,7 +348,7 @@
         "name": "Power control",
         "state": {
           "manual": "Manual",
-          "weekly": "Weekly program",
+          "weekly": "Schedule",
           "temporary": "Temporary override"
         }
       },
@@ -356,7 +356,7 @@
         "name": "Target temperature control",
         "state": {
           "manual": "Manual",
-          "weekly": "Weekly program",
+          "weekly": "Schedule",
           "temporary": "Temporary override"
         }
       },
@@ -364,7 +364,7 @@
         "name": "Zone control",
         "state": {
           "manual": "Manual",
-          "weekly": "Weekly program",
+          "weekly": "Schedule",
           "temporary": "Temporary override"
         }
       }

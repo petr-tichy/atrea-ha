@@ -4,8 +4,8 @@ A Home Assistant integration for the **Atrea RD5** ventilation unit over Modbus 
 replaces the FHEM `ModbusAttr` config and the `modbus:` YAML package (`atrea.yaml`): a
 config flow instead of YAML, and one device with sensors, selects, numbers, a switch and
 two buttons. The register map, decoding and the PDF's control rules live in
-[`atrea-modbus`](https://github.com/OWNER/atrea-modbus), a library on `modbus-connection`,
-which is copied into this repository (see "Layout").
+`atrea_modbus`, a library on `modbus-connection` that is part of this repository (see
+"Layout").
 
 It uses Home Assistant's shared Modbus hub (`homeassistant.components.modbus`), so the
 connection is set up, shared and closed by Home Assistant. There is no separate hub to
@@ -159,7 +159,7 @@ integration.
 | auto                                          | none (the four control selects tell it)       |
 | season control                                | select **Season switching**                   |
 | season                                        | sensor **Season**                             |
-| regulation type, status                       | sensors **Regulation type**, **Forced state** |
+| regulation type, status                       | sensors **Regulation type**, **Forced mode** |
 | T-REQ target and the six settings             | the numbers of the same names                 |
 | CO2-1NP, CO2-2NP                              | sensors **CO2 (input IN1)**, **CO2 (input IN2)** |
 | T-diff, T-Ch, heat recovery efficiency        | sensors of the same names                     |
@@ -213,15 +213,12 @@ custom_components/atrea/
   sensor.py binary_sensor.py select.py number.py switch.py button.py diagnostics.py
   helpers.py const.py   enum slugs, the time-zone table of the PDF
   translations/en.json icons.json manifest.json
-  atrea_modbus/      the library, copied (see below)
-scripts/sync_library.py   copy or --check the library from its repository
+  atrea_modbus/      the library: register map, decoding, the PDF's control rules
 tests/
 ```
 
-The library is not on PyPI, so it is copied into the integration instead of listed in
-`requirements`. Its repository stays the source of truth: never edit `atrea_modbus/` here,
-change it there and run `python scripts/sync_library.py ../atrea-modbus`
-(`--check` exits 1 if the copy differs).
+The library is not on PyPI and has no repository of its own: it lives only here, inside the
+integration, instead of being listed in `requirements`. Edit it in place.
 
 Replace `OWNER` in `manifest.json` and this file with the repository's owner before
-publishing. License: Apache-2.0, as the library; change it if you prefer otherwise.
+publishing. License: Apache-2.0; change it if you prefer otherwise.

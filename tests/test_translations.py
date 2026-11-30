@@ -118,3 +118,25 @@ def test_config_flow_strings_cover_every_error_and_field() -> None:
         assert set(EN["config"]["step"][step]["data_description"]) == {"host", "port", "unit_id"}
     assert set(EN["options"]["step"]["init"]["data"]) == {"fast_interval", "slow_interval"}
     assert "%key" not in json.dumps(EN)  # only core can resolve references
+
+
+def flatten(tree: dict[str, Any], prefix: str = "") -> dict[str, str]:
+    flat: dict[str, str] = {}
+    for key, value in tree.items():
+        if isinstance(value, dict):
+            flat |= flatten(value, f"{prefix}{key}.")
+        else:
+            flat[f"{prefix}{key}"] = value
+    return flat
+
+
+@pytest.mark.parametrize(
+    "path", sorted(p for p in (COMPONENT / "translations").glob("*.json") if p.name != "en.json")
+)
+def test_other_languages_match_en(path: Path) -> None:
+    en = flatten(EN)
+    other = flatten(json.loads(path.read_text()))
+    assert set(other) == set(en)
+    for key, text in other.items():
+        assert text, key
+        assert set(re.findall(r"\{\w+\}", text)) == set(re.findall(r"\{\w+\}", en[key])), key
