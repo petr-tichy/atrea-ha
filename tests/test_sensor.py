@@ -136,6 +136,17 @@ async def test_heat_recovery_efficiency_unknown_while_heating(
     assert value(hass, setup, "heat_recovery_efficiency") == STATE_UNKNOWN
 
 
+async def test_heat_recovery_efficiency_unknown_while_the_heat_pump_cools(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    unit.holding[10200] = unit.holding[10201] = 5000
+    unit.input[10211], unit.input[10213], unit.input[10212] = 0, 200, 150
+    unit.coil[10216] = True  # SC: cooling enabled
+    unit.holding[10207] = 4000  # DA1: the heat pump runs
+    await refresh(hass, setup)
+    assert value(hass, setup, "heat_recovery_efficiency") == STATE_UNKNOWN
+
+
 @pytest.mark.parametrize(
     ("mode", "power", "ventilation", "circulation"),
     [

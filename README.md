@@ -52,14 +52,14 @@ its own entities unavailable; the first group has to answer for setup to succeed
 | platform      | on by default                                                                                    |
 |---------------|--------------------------------------------------------------------------------------------------|
 | sensor        | five temperatures (outdoor, supply, extract, exhaust, indoor), outdoor-indoor difference, T-Ch, CO2 from IN1 and IN2, supply / extract / outdoor air flow (m³/h), heat recovery efficiency, forced state, ventilation and circulation level, season, SB plus / minus output, regulation type, unit clock, active alarms |
-| binary_sensor | fan M1, fan M2, heating, heat pump heating, heat pump, cooling, STP contact, alarm, warning      |
+| binary_sensor | fan M1, fan M2, electric heater, heat pump, heat pump heating, heat pump cooling, STP contact, alarm, warning      |
 | select        | mode, zone, power, season switching, and the control source of mode, power, target temperature and zone |
 | number        | target temperature, T-Ch diff, T-Ch offset, maximum supply air temperature, bivalence temperature, season switching temperature, filter change period |
 | switch        | unit lock                                                                                        |
 | button        | synchronize clock, reset alarms                                                                  |
 
 Off by default: the requested air flows, the raw input voltages (IN1, IN2, DP1-DP3), the
-fan, heating and cooling output voltages, the diagnostic temperatures (TU1, TU2, TEa, TEb, TA2,
+fan, electric heater and heat pump output voltages, the diagnostic temperatures (TU1, TU2, TEa, TEb, TA2,
 T-CP, outdoor average) and the raw relays and digital inputs.
 
 "Active alarms" counts what is set; its attribute `alarms` names them (`alarm: Clogged
@@ -168,14 +168,21 @@ integration.
 | summary                                       | none (build a template sensor from the entities) |
 | active alarms, any alarm, any warning         | sensor **Active alarms**, binary sensors **Alarm**, **Warning** |
 | unit lock                                     | switch **Unit lock**                          |
-| STP, cooling, fan M1/M2 running, heating active, heat pump heating/running | binary sensors of the same names |
+| STP, fan M1/M2 running                        | binary sensors of the same names              |
+| heating active (SA2)                          | binary sensor **Electric heater**             |
+| heat pump running / heating / cooling (DA1, SE, SC) | binary sensors **Heat pump**, **Heat pump heating**, **Heat pump cooling** |
 
 ## Tests
 
 ```
-pip install -r requirements_test.txt        # on Python 3.14, with Home Assistant 2026.11
-pytest                                      # 169 tests, about 20 s
+pip install -r requirements_test.txt        # on Python 3.14 or later
+pip install homeassistant==2026.11.3        # the test package pins 2026.10.4; ignore pip's warning
+pytest                                      # 169 tests, about 10 s
 ```
+
+The integration needs Home Assistant 2026.11, but the newest
+`pytest-homeassistant-custom-component` still pins 2026.10.4, so Home Assistant is upgraded in
+a second step (pip cannot resolve both pins from one file).
 
 The tests run the real Home Assistant Modbus hub against `tests/fake_unit.py`, a TCP server
 that serves exactly the addresses the real unit answered (`tests/data/live_unit_off.json`),

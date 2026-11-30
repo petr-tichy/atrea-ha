@@ -16,10 +16,10 @@ from .fake_unit import FakeUnit
 ENABLED = (
     "fan_m1_running",
     "fan_m2_running",
-    "heating_active",
+    "electric_heater",
     "heat_pump_heating",
     "heat_pump_running",
-    "cooling_active",
+    "heat_pump_cooling",
     "stp",
     "any_alarm",
     "any_warning",
@@ -59,10 +59,8 @@ async def test_raw_relays_and_inputs_are_off_by_default(
     [
         ("fan_m1_running", "holding", 10200, 1001),  # above 1 V
         ("fan_m2_running", "holding", 10201, 5000),
-        ("heating_active", "holding", 10203, 1),  # SA2 > 0
-        ("heat_pump_heating", "coil", 10215, True),  # SE
-        ("heat_pump_running", "holding", 10205, 30000),  # SB+ > 0
-        ("heat_pump_running", "holding", 10205, 65534),  # permanently on
+        ("electric_heater", "holding", 10203, 1),  # SA2 > 0
+        ("heat_pump_running", "holding", 10207, 4000),  # DA1 > 0
         ("stp", "discrete", 10204, False),  # inverted
     ],
 )
@@ -88,15 +86,28 @@ async def test_fan_at_exactly_one_volt_is_not_running(
     assert value(hass, setup, "fan_m1_running") == STATE_OFF
 
 
-async def test_cooling_needs_the_output_as_well(
+async def test_heat_pump_heating_needs_se_and_power(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    unit.coil[10215] = True  # SE alone is not heating
+    await refresh(hass, setup)
+    assert value(hass, setup, "heat_pump_heating") == STATE_OFF
+    unit.holding[10207] = 4000  # DA1 > 0 as well
+    await refresh(hass, setup)
+    assert value(hass, setup, "heat_pump_heating") == STATE_ON
+    assert value(hass, setup, "heat_pump_cooling") == STATE_OFF
+
+
+async def test_cooling_needs_sc_and_power(
     hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
 ) -> None:
     unit.coil[10216] = True  # SC alone is not cooling
     await refresh(hass, setup)
-    assert value(hass, setup, "cooling_active") == STATE_OFF
+    assert value(hass, setup, "heat_pump_cooling") == STATE_OFF
     unit.holding[10207] = 4000  # DA1 > 0 as well
     await refresh(hass, setup)
-    assert value(hass, setup, "cooling_active") == STATE_ON
+    assert value(hass, setup, "heat_pump_cooling") == STATE_ON
+    assert value(hass, setup, "heat_pump_heating") == STATE_OFF
 
 
 async def test_alarm_and_warning_are_separate(

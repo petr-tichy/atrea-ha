@@ -116,7 +116,7 @@ async def test_one_failing_component_only_takes_its_entities(
     assert states.get(entity_id(hass, entry, "binary_sensor", "heat_pump_heating")).state == (
         STATE_UNAVAILABLE
     )
-    assert states.get(entity_id(hass, entry, "binary_sensor", "cooling_active")).state == (
+    assert states.get(entity_id(hass, entry, "binary_sensor", "heat_pump_cooling")).state == (
         STATE_UNAVAILABLE
     )  # needs io and outputs
     assert states.get(entity_id(hass, entry, "switch", "unit_lock")).state == STATE_UNAVAILABLE

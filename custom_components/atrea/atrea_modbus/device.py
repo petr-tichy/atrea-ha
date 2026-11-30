@@ -144,25 +144,28 @@ class AtreaDevice(Device):
         return None if v is None else v > 1.0
 
     @property
-    def heating_active(self) -> bool | None:
-        """Water or electric heating is on if H10203 (SA2) > 0 (PDF)."""
+    def electric_heater_on(self) -> bool | None:
+        """The direct electric heater is on if H10203 (SA2) > 0."""
         v = self.outputs.sa2
         return None if v is None else v > 0
 
     @property
     def heat_pump_heating(self) -> bool | None:
-        """The heat pump heats if C10215 (SE) = 1 (PDF)."""
-        return self.io.se
+        """The heat pump heats if H10207 (DA1) > 0 and C10215 (SE) = 1."""
+        se, da1 = self.io.se, self.outputs.da1
+        if se is None or da1 is None:
+            return None
+        return se and da1 > 0
 
     @property
     def heat_pump_running(self) -> bool | None:
-        """The heat pump runs if H10205 (SB+) > 0; -2 means permanently on (PDF)."""
-        v = self.outputs.sb_plus
-        return None if v is None else v != 0
+        """The heat pump runs if H10207 (DA1), its power output, is > 0."""
+        v = self.outputs.da1
+        return None if v is None else v > 0
 
     @property
-    def cooling_active(self) -> bool | None:
-        """Cooling if C10216 (SC) = 1 and the output H10207 (DA1) > 0 (PDF)."""
+    def heat_pump_cooling(self) -> bool | None:
+        """The heat pump cools if H10207 (DA1) > 0 and C10216 (SC) = 1."""
         sc, da1 = self.io.sc, self.outputs.da1
         if sc is None or da1 is None:
             return None
@@ -229,7 +232,7 @@ class AtreaDevice(Device):
             return None
         if self.fan_m2_running is not True:
             return None
-        if self.heating_active is not False or self.heat_pump_heating is not False:
+        if self.electric_heater_on is not False or self.heat_pump_running is not False:
             return None
         oda, sup, eta = values
         assert oda is not None and sup is not None and eta is not None

@@ -165,11 +165,11 @@
       "fan_m2_output": {
         "name": "Fan M2 output voltage"
       },
-      "heating_output": {
-        "name": "Heating output voltage (SA2)"
+      "electric_heater_output": {
+        "name": "Electric heater output voltage (SA2)"
       },
-      "cooling_output": {
-        "name": "Cooling output voltage (DA1)"
+      "heat_pump_output": {
+        "name": "Heat pump power (DA1)"
       },
       "in1": {
         "name": "Input IN1 voltage"
@@ -231,8 +231,8 @@
       "fan_m2_running": {
         "name": "Fan M2"
       },
-      "heating_active": {
-        "name": "Heating"
+      "electric_heater": {
+        "name": "Electric heater"
       },
       "heat_pump_heating": {
         "name": "Heat pump heating"
@@ -240,8 +240,8 @@
       "heat_pump_running": {
         "name": "Heat pump"
       },
-      "cooling_active": {
-        "name": "Cooling"
+      "heat_pump_cooling": {
+        "name": "Heat pump cooling"
       },
       "stp": {
         "name": "STP contact"

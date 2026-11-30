@@ -1,1 +1,5 @@
 pytest-homeassistant-custom-component==0.13.375
+# Requirements of Home Assistant's modbus component, which the tests do not install by themselves.
+pymodbus==3.13.1
+modbus-connection[tmodbus]==4.12.8
+tmodbus==1.1.0

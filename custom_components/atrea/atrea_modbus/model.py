@@ -162,8 +162,8 @@ class Outputs(Component):
     # U = value / 1000. A fan runs above 1 V (PDF).
     m1 = gauge(10200, 0.001, unit="V")
     m2 = gauge(10201, 0.001, unit="V")
-    sa2 = gauge(10203, 0.001, unit="V")  # heating output; heating active if > 0
-    da1 = gauge(10207, 0.001, unit="V")  # cooling output
+    sa2 = gauge(10203, 0.001, unit="V")  # direct electric heater; on if > 0
+    da1 = gauge(10207, 0.001, unit="V")  # heat pump power; SE / SC say whether it heats or cools
     # SB+ / SB-: on-time in ms once per regulation period (e.g. 60 s);
     # 65534 = permanently on, which reads as -2 signed. (The PDF prints 65634,
     # which cannot be a 16-bit value.)
@@ -249,8 +249,8 @@ class IO(Component):
     sv = coil(10205)
     ext = coil(10206)
     sdb_alarm = coil(10207)
-    se = coil(10215)  # heat pump heats if 1
-    sc = coil(10216)  # cooling if 1
+    se = coil(10215)  # heat pump heating enabled
+    sc = coil(10216)  # heat pump cooling enabled
     oc1 = coil(10217)  # RD4-IO
 
     # discrete inputs
