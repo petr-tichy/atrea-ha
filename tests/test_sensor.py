@@ -205,12 +205,12 @@ async def test_active_alarms_name_what_is_set(
 
     unit.discrete[11122] = True  # warning: clogged filter
     unit.discrete[11103] = True  # alarm: 2nd frost protection
-    unit.discrete[11145] = True  # alarm the PDF has no name for
+    unit.discrete[11145] = True  # alarm named from the web UI, not the PDF
     await refresh(hass, setup, "alarms")
     state = hass.states.get(sensor)
     assert state.state == "3"
     assert sorted(state.attributes["alarms"]) == [
         "alarm: 2nd frost protection",
-        "alarm: D11145",
+        "alarm: Pressure sensor DP3 fault",
         "warning: Clogged filter",
     ]

@@ -258,7 +258,7 @@ class AlarmDef:
 
     address: int
     kind: AlarmKind
-    name: str | None  #: None when the PDF does not list the address
+    name: str | None  #: None when neither the PDF nor the web UI names the address
 
     @property
     def key(self) -> str:
@@ -267,7 +267,7 @@ class AlarmDef:
 
     @property
     def label(self) -> str:
-        """Readable name, ``D<address>`` when the PDF has none."""
+        """Readable name, ``D<address>`` when it has none."""
         return self.name or f"D{self.address}"
 
 
@@ -305,11 +305,17 @@ _NAMES: dict[int, str] = {
     11130: "AI input INk2/2 fault",
     11131: "AI input INk3/2 fault",
     11132: "AI input INk4/2 fault",
+    11136: "Sensor T-ODA fault",  # [not in PDF] name from the unit's web UI
     11140: "Unit not commissioned",
     11141: "Configuration file missing",
     11142: "Alternative configuration file",
     11143: "Insufficient preheating output",
     11144: "Invalid heater combination",
+    11145: "Pressure sensor DP3 fault",  # [not in PDF] name from the unit's web UI
+    11146: "External pressure sensor fault",  # [not in PDF] name from the unit's web UI
+    11147: "Module RD5-K/1 fault",  # [not in PDF] name from the unit's web UI
+    11148: "Module RD5-K/2 fault",  # [not in PDF] name from the unit's web UI
+    11149: "Heat pump defrosting",  # [not in PDF] name from the unit's web UI
     11150: "Sensor TRk1 fault (module 1)",
     11151: "Sensor TRk2 fault (module 1)",
     11152: "Sensor TRk3 fault (module 1)",
@@ -320,6 +326,17 @@ _NAMES: dict[int, str] = {
     11157: "Sensor TRk3 fault (module 2)",
     11158: "Sensor TRk4 fault (module 2)",
     11159: "Sensor TRk5 fault (module 2)",
+    11160: "Firmware update in progress",  # [not in PDF] name from the unit's web UI
+    11161: "Firmware update failed",  # [not in PDF] name from the unit's web UI
+    11162: "Invalid cooler configuration",  # [not in PDF] name from the unit's web UI
+    11163: "Trial operation active",  # [not in PDF] name from the unit's web UI
+    11164: "Trial operation expired",  # [not in PDF] name from the unit's web UI
+    11165: "Emergency mode active",  # [not in PDF] name from the unit's web UI
+    11166: "Frost protection (capillary)",  # [not in PDF] name from the unit's web UI
+    11167: "Frost protection configuration",  # [not in PDF] name from the unit's web UI
+    11168: "Unit learning not finished",  # [not in PDF] name from the unit's web UI
+    # [not in PDF] Czech web UI; the English one says "T-ODA temperature sensor failure"
+    11169: "Modbus communication fault",
 }
 
 # (first, last, kind), inclusive. 11133-11135 and 11137-11139 do not exist.
