@@ -108,6 +108,40 @@ class AtreaDevice(Device):
         """Current power request (H10714)."""
         return self._power(self.control.power_req)
 
+    def requested(self, parameter: Parameter) -> object | None:
+        """The value last asked for: ``<p>_set`` under a manual source, else ``<p>_req``.
+
+        These are the registers ``async_set_*`` writes. The plain register follows
+        only once the unit has acted on the request, which can take a minute or two
+        (mode Off to a running mode goes through start-up first). ``None`` while the
+        source is unknown.
+        """
+        source = getattr(self.control, f"src_{parameter.value}")
+        if source is None:
+            return None
+        suffix = "set" if source is Source.MANUAL else "req"
+        return getattr(self.control, f"{parameter.value}_{suffix}")
+
+    @property
+    def mode_requested(self) -> Mode | None:
+        mode: Mode | None = self.requested(Parameter.MODE)  # type: ignore[assignment]
+        return mode
+
+    @property
+    def zone_requested(self) -> Zone | None:
+        zone: Zone | None = self.requested(Parameter.ZONE)  # type: ignore[assignment]
+        return zone
+
+    @property
+    def t_req_requested(self) -> float | None:
+        t_req: float | None = self.requested(Parameter.TEMPERATURE)  # type: ignore[assignment]
+        return t_req
+
+    @property
+    def power_requested(self) -> PowerSetting | None:
+        raw: int | None = self.requested(Parameter.POWER)  # type: ignore[assignment]
+        return self._power(raw)
+
     @property
     def ventilation_level(self) -> int | None:
         """Ventilation level 0-3; counts only in modes that ventilate.

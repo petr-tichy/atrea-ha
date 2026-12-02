@@ -47,13 +47,13 @@ its own entities unavailable; the first group has to answer for setup to succeed
 
 ## Entities
 
-49 are on by default, 27 more (raw diagnostics) are registered but disabled.
+52 are on by default, 27 more (raw diagnostics) are registered but disabled.
 
 | platform      | on by default                                                                                    |
 |---------------|--------------------------------------------------------------------------------------------------|
-| sensor        | five temperatures (outdoor, supply, extract, exhaust, indoor), outdoor-indoor difference, T-Ch, CO2 from IN1 and IN2, supply / extract / outdoor air flow (m³/h), heat recovery efficiency, forced state, ventilation and circulation level, season, SB plus / minus output, regulation type, unit clock, active alarms |
+| sensor        | five temperatures (outdoor, supply, extract, exhaust, indoor), outdoor-indoor difference, T-Ch, CO2 from IN1 and IN2, supply / extract / outdoor air flow (m³/h), heat recovery efficiency, forced state, current mode, zone and power, ventilation and circulation level, season, SB plus / minus output, regulation type, unit clock, active alarms |
 | binary_sensor | fan M1, fan M2, electric heater, heat pump, heat pump heating, heat pump cooling, STP contact, alarm, warning      |
-| select        | mode, zone, power, season switching, and the control source of mode, power, target temperature and zone |
+| select        | requested mode, zone and power, season switching, and the control source of mode, power, target temperature and zone |
 | number        | target temperature, T-Ch diff, T-Ch offset, maximum supply air temperature, bivalence temperature, season switching temperature, filter change period |
 | switch        | unit lock                                                                                        |
 | button        | synchronize clock, reset alarms                                                                  |
@@ -73,10 +73,10 @@ and when the setting changes the entry reloads and swaps it:
 
 | regulation type          | entity                                                       |
 |--------------------------|--------------------------------------------------------------|
-| 4 constant flow (R_5)    | select **Power** with the unit's 16 codes (V min ... C max + V max); level sensors |
-| 0 direct, 1 constant flow | number **Power**, 12-100 % (type 0) or 1-100 % (type 1)     |
-| 2 constant pressure      | select **Power**: night / day                                |
-| 3 by IN1 and IN2         | read-only sensor **Power** (the PDF says it cannot be written) |
+| 4 constant flow (R_5)    | select **Requested power** with the unit's 16 codes (V min ... C max + V max); level sensors |
+| 0 direct, 1 constant flow | number **Requested power**, 12-100 % (type 0) or 1-100 % (type 1) |
+| 2 constant pressure      | select **Requested power**: night / day                      |
+| 3 by IN1 and IN2         | only the sensor (the PDF says power cannot be written)       |
 
 The one unit this was developed against is type 4. The other three are tested against the
 fake unit only.
@@ -85,9 +85,13 @@ fake unit only.
 
 Mode, zone, power and the target temperature each have four registers: the value in force
 (read only), the last manual value, the current weekly-program request, and a control source
-(manual / weekly / temporary). The selects and numbers show the value in force and write
-the way the PDF says, deciding by the control source **read fresh from the unit** before
-every write:
+(manual / weekly / temporary). Like the unit's web UI, the integration keeps the request and
+the value in force apart: the selects and numbers show the **request** (the manual register
+under a manual source, the request register otherwise), and the sensors **Current mode**,
+**Current zone** and **Current power** show the value in force. The two differ while the
+unit acts on a change (from Off it goes through start-up first, a minute or two), and power
+is 0 in force while the mode is Off. The selects and numbers write the way the PDF says,
+deciding by the control source **read fresh from the unit** before every write:
 
 * source manual: write the manual register;
 * source weekly or temporary: write the request register, wait 5 seconds (the PDF's
@@ -136,7 +140,8 @@ Try them one at a time, in manual control first.
 | unit lock (coil 4), reset alarms (coil 10005), clock sync (H10905-09, coil 3)   | FHEM only, not in the PDF |
 | regulation types 0-3 on a real unit                                             | PDF only              |
 
-Not exposed: the manual-value and request registers (`*_set`, `*_req`), the unit time zone
+Not exposed on their own: the manual-value and request registers (`*_set`, `*_req`; the
+selects and numbers show whichever the control source makes the request), the unit time zone
 as a writable value, the unexplained register H10713, and the 16 alarm bits the PDF does
 not name beyond their address.
 
@@ -152,9 +157,9 @@ integration.
 
 | `atrea.yaml`                                  | integration                                   |
 |-----------------------------------------------|-----------------------------------------------|
-| mode, zone                                    | selects **Mode**, **Zone** (value in force)   |
-| power, Ctl-vetrani, Ctl-cirkulace             | select **Power** (type 4), **Ventilation level**, **Circulation level** |
-| mode-req, power-req, zone-req                 | not exposed                                   |
+| mode, zone                                    | sensors **Current mode**, **Current zone**    |
+| power, Ctl-vetrani, Ctl-cirkulace             | sensors **Current power**, **Ventilation level**, **Circulation level** |
+| mode-req, power-req, zone-req                 | selects **Requested mode**, **Requested power**, **Requested zone** |
 | mode control, power control, zone control, auto-mode/-power/-T-REQ/-zone | selects **... control** |
 | auto                                          | none (the four control selects tell it)       |
 | season control                                | select **Season switching**                   |

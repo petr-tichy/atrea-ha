@@ -137,6 +137,55 @@
           "k2_tr5": "Module 2 temperature sensor TR5"
         }
       },
+      "current_mode": {
+        "name": "Current mode",
+        "state": {
+          "off": "Off",
+          "auto": "Auto",
+          "ventilation": "Ventilation",
+          "ventilation_circulation": "Ventilation and circulation",
+          "circulation": "Circulation",
+          "night_precooling": "Night pre-cooling",
+          "disbalance": "Imbalance",
+          "overpressure": "Overpressure"
+        }
+      },
+      "current_zone": {
+        "name": "Current zone",
+        "state": {
+          "sz1": "SZ1",
+          "sz2": "SZ2",
+          "sz1_sz2": "SZ1 and SZ2"
+        }
+      },
+      "current_power_level": {
+        "name": "Current power",
+        "state": {
+          "off": "Off",
+          "v_min": "Ventilation minimum",
+          "v_norm": "Ventilation normal",
+          "v_max": "Ventilation maximum",
+          "c_min": "Circulation minimum",
+          "c_norm": "Circulation normal",
+          "c_max": "Circulation maximum",
+          "c_min_v_min": "Circulation minimum, ventilation minimum",
+          "c_min_v_norm": "Circulation minimum, ventilation normal",
+          "c_min_v_max": "Circulation minimum, ventilation maximum",
+          "c_norm_v_min": "Circulation normal, ventilation minimum",
+          "c_norm_v_norm": "Circulation normal, ventilation normal",
+          "c_norm_v_max": "Circulation normal, ventilation maximum",
+          "c_max_v_min": "Circulation maximum, ventilation minimum",
+          "c_max_v_norm": "Circulation maximum, ventilation normal",
+          "c_max_v_max": "Circulation maximum, ventilation maximum"
+        }
+      },
+      "current_power_pressure": {
+        "name": "Current power",
+        "state": {
+          "night": "Night",
+          "day": "Day"
+        }
+      },
       "ventilation_level": {
         "name": "Ventilation level"
       },
@@ -144,7 +193,7 @@
         "name": "Circulation level"
       },
       "power_percent": {
-        "name": "Power"
+        "name": "Current power"
       },
       "season": {
         "name": "Season",
@@ -279,7 +328,7 @@
     },
     "select": {
       "mode": {
-        "name": "Mode",
+        "name": "Requested mode",
         "state": {
           "off": "Off",
           "auto": "Auto",
@@ -292,7 +341,7 @@
         }
       },
       "zone": {
-        "name": "Zone",
+        "name": "Requested zone",
         "state": {
           "sz1": "SZ1",
           "sz2": "SZ2",
@@ -300,7 +349,7 @@
         }
       },
       "power_level": {
-        "name": "Power",
+        "name": "Requested power",
         "state": {
           "off": "Off",
           "v_min": "Ventilation minimum",
@@ -321,7 +370,7 @@
         }
       },
       "power_pressure": {
-        "name": "Power",
+        "name": "Requested power",
         "state": {
           "night": "Night",
           "day": "Day"
@@ -374,7 +423,7 @@
         "name": "Target temperature"
       },
       "power_percent": {
-        "name": "Power"
+        "name": "Requested power"
       },
       "t_ch_diff": {
         "name": "T-Ch diff"

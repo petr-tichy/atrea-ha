@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
+from enum import IntEnum
 from typing import Any, override
 
 from homeassistant.components.sensor import (
@@ -26,7 +27,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
-from .atrea_modbus import AtreaDevice, ForcedState, RegulationType, Season
+from .atrea_modbus import (
+    AtreaDevice,
+    ForcedState,
+    Mode,
+    PowerLevel,
+    PressureLevel,
+    RegulationType,
+    Season,
+    Zone,
+)
 from .coordinator import AtreaConfigEntry
 from .entity import (
     AtreaEntity,
@@ -167,7 +177,33 @@ def _regulation_type(device: AtreaDevice) -> str | None:
 
 def _power_percent(device: AtreaDevice) -> int | None:
     power = device.power
-    return None if power is None else power.percent
+    if power is None:
+        return None
+    return 0 if power.raw == 0 else power.percent  # 0 decodes as level "off", no percent
+
+
+def _current(
+    key: str,
+    enum_type: type[IntEnum],
+    value_fn: Callable[[AtreaDevice], IntEnum | None],
+    *,
+    regulation_types: frozenset[RegulationType] | None = None,
+) -> AtreaSensorEntityDescription:
+    """What the unit runs (H10704-H10707), which trails the select by up to a minute or two."""
+
+    def slug_fn(device: AtreaDevice) -> str | None:
+        value = value_fn(device)
+        return None if value is None else option_slug(value)
+
+    return AtreaSensorEntityDescription(
+        key=key,
+        translation_key=key,
+        components=("control",) if regulation_types is None else ("control", "settings"),
+        device_class=SensorDeviceClass.ENUM,
+        options=enum_options(enum_type),
+        regulation_types=regulation_types,
+        value_fn=slug_fn,
+    )
 
 
 SENSOR_DESCRIPTIONS: tuple[AtreaSensorEntityDescription, ...] = (
@@ -202,6 +238,20 @@ SENSOR_DESCRIPTIONS: tuple[AtreaSensorEntityDescription, ...] = (
         options=enum_options(ForcedState),
         value_fn=_status,
     ),
+    _current("current_mode", Mode, lambda d: d.control.mode),
+    _current("current_zone", Zone, lambda d: d.control.zone),
+    _current(
+        "current_power_level",
+        PowerLevel,
+        lambda d: d.power.level if d.power else None,
+        regulation_types=frozenset({RegulationType.CONSTANT_FLOW_R5}),
+    ),
+    _current(
+        "current_power_pressure",
+        PressureLevel,
+        lambda d: d.power.pressure if d.power else None,
+        regulation_types=frozenset({RegulationType.CONSTANT_PRESSURE}),
+    ),
     _level("ventilation_level", lambda d: d.ventilation_level),
     _level("circulation_level", lambda d: d.circulation_level),
     AtreaSensorEntityDescription(
@@ -210,7 +260,9 @@ SENSOR_DESCRIPTIONS: tuple[AtreaSensorEntityDescription, ...] = (
         components=("control", "settings"),
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
-        regulation_types=frozenset({RegulationType.INPUTS}),
+        regulation_types=frozenset(
+            {RegulationType.DIRECT, RegulationType.CONSTANT_FLOW, RegulationType.INPUTS}
+        ),
         value_fn=_power_percent,
     ),
     AtreaSensorEntityDescription(

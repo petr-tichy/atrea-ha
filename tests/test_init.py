@@ -188,7 +188,7 @@ async def test_regulation_type_unknown_at_setup_then_known(
     await hass.async_block_till_done()  # the listener reloaded the entry
     assert entry.state is ConfigEntryState.LOADED
     assert entry.runtime_data.regulation_type == 4
-    assert hass.states.get(entity_id(hass, entry, "select", "power_level")).state == "off"
+    assert hass.states.get(entity_id(hass, entry, "select", "power_level")).state == "c_max_v_min"
     await hass.config_entries.async_unload(entry.entry_id)
 
 

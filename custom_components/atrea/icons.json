@@ -4,6 +4,18 @@
       "status": {
         "default": "mdi:state-machine"
       },
+      "current_mode": {
+        "default": "mdi:hvac"
+      },
+      "current_zone": {
+        "default": "mdi:floor-plan"
+      },
+      "current_power_level": {
+        "default": "mdi:fan-speed-2"
+      },
+      "current_power_pressure": {
+        "default": "mdi:fan-speed-2"
+      },
       "ventilation_level": {
         "default": "mdi:fan"
       },

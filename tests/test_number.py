@@ -157,10 +157,11 @@ async def test_power_percent_under_types_0_and_1(
     low: int,
 ) -> None:
     unit.holding[10510] = regulation_type
-    unit.holding[10704] = 40
+    unit.holding[10708] = 40  # requested; the unit is off, so 0 is in force
     await setup_entry(hass, entry)
     found = number(hass, entry, "power_percent")
     assert found.state == "40"
+    assert hass.states.get(entity_id(hass, entry, "sensor", "power_percent")).state == "0"
     assert (found.attributes[ATTR_MIN], found.attributes[ATTR_MAX]) == (low, 100)
 
     unit.requests.clear()

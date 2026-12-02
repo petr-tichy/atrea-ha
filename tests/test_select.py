@@ -40,10 +40,35 @@ def state(hass: HomeAssistant, entry: MockConfigEntry, key: str) -> str:
 async def test_states_from_the_live_unit(hass: HomeAssistant, setup: MockConfigEntry) -> None:
     assert state(hass, setup, "mode") == "off"
     assert state(hass, setup, "zone") == "sz1_sz2"
-    assert state(hass, setup, "power_level") == "off"  # H10704 = 0; the stored 36 is power_set
+    assert state(hass, setup, "power_level") == "c_max_v_min"  # requested; off is in force
     assert state(hass, setup, "season_mode") == "heating"
     for parameter in ("mode", "power", "t_req", "zone"):
         assert state(hass, setup, f"{parameter}_source") == "manual"
+
+
+def current(hass: HomeAssistant, entry: MockConfigEntry, key: str) -> str:
+    found = hass.states.get(entity_id(hass, entry, "sensor", key))
+    assert found is not None
+    return found.state
+
+
+async def test_the_select_shows_the_request_and_the_sensor_what_is_in_force(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    """Off to ventilation takes the unit a minute or two; the select must not snap back."""
+    assert current(hass, setup, "current_power_level") == "off"  # the live unit is off
+
+    await select(hass, setup, "mode", "ventilation")
+    unit.holding[10705] = 0  # still starting up
+    unit.holding[10717], unit.holding[10707] = 0, 2  # a zone request not acted on yet
+    unit.holding[10703] = 2  # zone source temporary: the request is in *_req
+    await setup.runtime_data.fast.async_refresh()
+    await hass.async_block_till_done()
+
+    assert state(hass, setup, "mode") == "ventilation"
+    assert current(hass, setup, "current_mode") == "off"
+    assert state(hass, setup, "zone") == "sz1"
+    assert current(hass, setup, "current_zone") == "sz1_sz2"
 
 
 # ---- manual source: write the *_set register ------------------------------------------
@@ -188,7 +213,7 @@ async def test_constant_pressure_has_a_night_day_select(
     hass: HomeAssistant, entry: MockConfigEntry, unit: FakeUnit
 ) -> None:
     unit.holding[10510] = 2
-    unit.holding[10704] = 2
+    unit.holding[10708] = 2
     await setup_entry(hass, entry)
     assert hass.states.get(entity_id(hass, entry, "select", "power_pressure")).state == "day"
 

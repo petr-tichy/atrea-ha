@@ -86,7 +86,7 @@ NUMBER_DESCRIPTIONS: tuple[AtreaNumberEntityDescription, ...] = (
         device_class=NumberDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         limit_fn=lambda _device: TARGET_TEMPERATURE,
-        value_fn=lambda device: device.control.t_req,
+        value_fn=lambda device: device.t_req_requested,
         write_fn=lambda device, value: device.async_set_target_temperature(value),
     ),
     # Power as a percentage under regulation types 0 (12-100) and 1 (1-100).
@@ -99,7 +99,7 @@ NUMBER_DESCRIPTIONS: tuple[AtreaNumberEntityDescription, ...] = (
         limit_fn=lambda device: POWER_PERCENT_LIMITS[
             device.regulation_type or RegulationType.DIRECT
         ],
-        value_fn=lambda device: device.power.percent if device.power else None,
+        value_fn=lambda device: device.power_requested.percent if device.power_requested else None,
         write_fn=_write_power_percent,
     ),
     _setting("t_ch_diff", device_class=NumberDeviceClass.TEMPERATURE),

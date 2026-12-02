@@ -64,7 +64,7 @@ SELECT_DESCRIPTIONS: tuple[AtreaSelectEntityDescription, ...] = (
         translation_key="mode",
         components=("control",),
         options=enum_options(Mode),
-        value_fn=lambda device: device.control.mode,
+        value_fn=lambda device: device.mode_requested,
         write_fn=lambda device, option: device.async_set_mode(enum_member(Mode, option)),
     ),
     AtreaSelectEntityDescription(
@@ -72,18 +72,18 @@ SELECT_DESCRIPTIONS: tuple[AtreaSelectEntityDescription, ...] = (
         translation_key="zone",
         components=("control",),
         options=enum_options(Zone),
-        value_fn=lambda device: device.control.zone,
+        value_fn=lambda device: device.zone_requested,
         write_fn=lambda device, option: device.async_set_zone(enum_member(Zone, option)),
     ),
     # What "power" is depends on the regulation type: a select under 4 and 2, a number
-    # under 0 and 1 (number.py), a read-only sensor under 3 (sensor.py).
+    # under 0 and 1 (number.py), only the read-only sensor under 3 (sensor.py).
     AtreaSelectEntityDescription(
         key="power_level",
         translation_key="power_level",
         components=("control", "settings"),
         regulation_types=frozenset({RegulationType.CONSTANT_FLOW_R5}),
         options=enum_options(PowerLevel),
-        value_fn=lambda device: device.power.level if device.power else None,
+        value_fn=lambda device: device.power_requested.level if device.power_requested else None,
         write_fn=lambda device, option: device.async_set_power(enum_member(PowerLevel, option)),
     ),
     AtreaSelectEntityDescription(
@@ -92,7 +92,7 @@ SELECT_DESCRIPTIONS: tuple[AtreaSelectEntityDescription, ...] = (
         components=("control", "settings"),
         regulation_types=frozenset({RegulationType.CONSTANT_PRESSURE}),
         options=enum_options(PressureLevel),
-        value_fn=lambda device: device.power.pressure if device.power else None,
+        value_fn=lambda device: device.power_requested.pressure if device.power_requested else None,
         write_fn=lambda device, option: device.async_set_power(enum_member(PressureLevel, option)),
     ),
     AtreaSelectEntityDescription(

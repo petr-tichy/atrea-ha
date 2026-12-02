@@ -137,6 +137,55 @@
           "k2_tr5": "Modul 2 čidlo teploty TR5"
         }
       },
+      "current_mode": {
+        "name": "Aktuální režim",
+        "state": {
+          "off": "Vypnuto",
+          "auto": "Automat",
+          "ventilation": "Větrání",
+          "ventilation_circulation": "Větrání s cirkulací",
+          "circulation": "Cirkulace",
+          "night_precooling": "Noční předchlazení",
+          "disbalance": "Rozvážení",
+          "overpressure": "Přetlakové větrání"
+        }
+      },
+      "current_zone": {
+        "name": "Aktuální zóna",
+        "state": {
+          "sz1": "SZ1",
+          "sz2": "SZ2",
+          "sz1_sz2": "SZ1 a SZ2"
+        }
+      },
+      "current_power_level": {
+        "name": "Aktuální výkon",
+        "state": {
+          "off": "Vypnuto",
+          "v_min": "Větrání minimum",
+          "v_norm": "Větrání normál",
+          "v_max": "Větrání maximum",
+          "c_min": "Cirkulace minimum",
+          "c_norm": "Cirkulace normál",
+          "c_max": "Cirkulace maximum",
+          "c_min_v_min": "Cirkulace minimum, větrání minimum",
+          "c_min_v_norm": "Cirkulace minimum, větrání normál",
+          "c_min_v_max": "Cirkulace minimum, větrání maximum",
+          "c_norm_v_min": "Cirkulace normál, větrání minimum",
+          "c_norm_v_norm": "Cirkulace normál, větrání normál",
+          "c_norm_v_max": "Cirkulace normál, větrání maximum",
+          "c_max_v_min": "Cirkulace maximum, větrání minimum",
+          "c_max_v_norm": "Cirkulace maximum, větrání normál",
+          "c_max_v_max": "Cirkulace maximum, větrání maximum"
+        }
+      },
+      "current_power_pressure": {
+        "name": "Aktuální výkon",
+        "state": {
+          "night": "Noc",
+          "day": "Den"
+        }
+      },
       "ventilation_level": {
         "name": "Výkon větrání"
       },
@@ -144,7 +193,7 @@
         "name": "Výkon cirkulace"
       },
       "power_percent": {
-        "name": "Výkon"
+        "name": "Aktuální výkon"
       },
       "season": {
         "name": "Sezóna",
@@ -279,7 +328,7 @@
     },
     "select": {
       "mode": {
-        "name": "Režim",
+        "name": "Požadovaný režim",
         "state": {
           "off": "Vypnuto",
           "auto": "Automat",
@@ -292,7 +341,7 @@
         }
       },
       "zone": {
-        "name": "Zóna",
+        "name": "Požadovaná zóna",
         "state": {
           "sz1": "SZ1",
           "sz2": "SZ2",
@@ -300,7 +349,7 @@
         }
       },
       "power_level": {
-        "name": "Výkon",
+        "name": "Požadovaný výkon",
         "state": {
           "off": "Vypnuto",
           "v_min": "Větrání minimum",
@@ -321,7 +370,7 @@
         }
       },
       "power_pressure": {
-        "name": "Výkon",
+        "name": "Požadovaný výkon",
         "state": {
           "night": "Noc",
           "day": "Den"
@@ -374,7 +423,7 @@
         "name": "Požadovaná teplota"
       },
       "power_percent": {
-        "name": "Výkon"
+        "name": "Požadovaný výkon"
       },
       "t_ch_diff": {
         "name": "T-Ch diference"
