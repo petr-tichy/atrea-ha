@@ -236,5 +236,4 @@ tests/
 The library is not on PyPI and has no repository of its own: it lives only here, inside the
 integration, instead of being listed in `requirements`. Edit it in place.
 
-Replace `OWNER` in `manifest.json` and this file with the repository's owner before
-publishing. License: Apache-2.0; change it if you prefer otherwise.
+License: Apache-2.0.

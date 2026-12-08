@@ -1,6 +1,6 @@
 [project]
 name = "atrea-ha"
-version = "0.1.0"
+version = "0.1b2"
 description = "Home Assistant integration for the Atrea RD5 ventilation unit"
 requires-python = ">=3.14"
 
