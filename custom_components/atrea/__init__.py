@@ -22,7 +22,6 @@ from .const import (
     DEFAULT_FAST_INTERVAL,
     DEFAULT_SLOW_INTERVAL,
     DOMAIN,
-    SOURCE_SWITCH_DELAY,
 )
 from .coordinator import AtreaConfigEntry, AtreaCoordinator, AtreaRuntimeData
 
@@ -54,7 +53,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: AtreaConfigEntry) -> Non
             translation_key="link_conflict",
             translation_placeholders={"error": str(err)},
         ) from err
-    device = AtreaDevice(unit, source_switch_delay=SOURCE_SWITCH_DELAY)
+    device = AtreaDevice(unit)
 
     def coordinator(group: tuple[str, ...], label: str, seconds: float) -> AtreaCoordinator:
         return AtreaCoordinator(hass, entry, device, group, label, timedelta(seconds=seconds))

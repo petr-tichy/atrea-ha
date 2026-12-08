@@ -13,14 +13,8 @@ from enum import IntEnum, StrEnum
 DEFAULT_PORT = 502
 DEFAULT_UNIT_ID = 1
 
-#: Seconds between writing a "request" register and writing control source 2.
-#: The PDF asks for at least 5 s between batched sessions; the Home Assistant
-#: YAML this library replaces used the same pause.
-SOURCE_SWITCH_DELAY = 5.0
-
-
 class Mode(IntEnum):
-    """Operating mode (H10705 read, H10709 / H10715 write)."""
+    """Operating mode (H10705 in force, H10709 write, H10715 weekly request)."""
 
     OFF = 0
     AUTO = 1
@@ -33,7 +27,7 @@ class Mode(IntEnum):
 
 
 class Zone(IntEnum):
-    """Zone selection (H10707 read, H10711 / H10717 write)."""
+    """Zone selection (H10707 in force, H10711 write, H10717 weekly request)."""
 
     SZ1 = 0
     SZ2 = 1
@@ -52,8 +46,8 @@ class Parameter(StrEnum):
     """The four parameters that have a control source.
 
     The value is the prefix of the field names on the ``control`` component:
-    ``src_<p>`` (control source), ``<p>_set`` (manual write target) and
-    ``<p>_req`` (weekly-program write target).
+    ``src_<p>`` (control source), ``<p>_set`` (manual value, the write target) and
+    ``<p>_req`` (the weekly program's request, read only).
     """
 
     MODE = "mode"
@@ -80,7 +74,7 @@ class PressureLevel(IntEnum):
 
 
 class PowerLevel(IntEnum):
-    """Power codes under regulation type 4 (H10704 read, H10708 / H10714 write).
+    """Power codes under regulation type 4 (H10704 in force, H10708 write, H10714 request).
 
     V = ventilation (supply/extract fans), C = circulation. Codes 30-38 combine
     one circulation and one ventilation level.

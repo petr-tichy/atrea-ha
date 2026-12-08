@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator
 import json
 from pathlib import Path
 from typing import Any
-from unittest.mock import patch
 
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -30,13 +29,6 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 @pytest.fixture(autouse=True)
 def _allow_localhost(socket_enabled: None) -> None:
     """The fake unit is a real TCP server on localhost."""
-
-
-@pytest.fixture(autouse=True)
-def _no_source_switch_delay() -> Iterator[None]:
-    """The weekly-program route waits 5 s between two writes; tests do not."""
-    with patch("custom_components.atrea.SOURCE_SWITCH_DELAY", 0.0):
-        yield
 
 
 @pytest.fixture

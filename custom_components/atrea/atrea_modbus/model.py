@@ -180,10 +180,12 @@ class Control(Component):
     ``<p>``        H10704-H10707  READ ONLY: the value in force, whatever its source.
                    It is what the unit was told to run, not a measurement: a unit in
                    mode Off reports power 0 although a power is stored.
-    ``<p>_set``    H10708-H10711  the last manually entered value; write here while the
-                   source is manual
-    ``<p>_req``    H10714-H10717  the current request; write here while the source is
-                   weekly or temporary, then write 2 to ``src_<p>``
+    ``<p>_set``    H10708-H10711  the last manually entered value, in force while the
+                   source is manual. The only value registers this library writes.
+    ``<p>_req``    H10714-H10717  READ ONLY: the weekly program's current request, in
+                   force while the source is weekly or temporary. The PDF says to write
+                   it and then 2 to ``src_<p>``, but on the real unit that write does
+                   nothing.
 
     ``AtreaDevice.async_set_*`` does that routing; write the fields directly only if
     you mean to.
@@ -208,10 +210,10 @@ class Control(Component):
 
     status = enum(10712, ForcedState)  # forced state; 0 = none
 
-    power_req = integer(10714, writable=_whole(0, 100, "power"))
-    mode_req = enum(10715, Mode, writable=_member_of(Mode))
-    t_req_req = gauge(10716, 0.1, unit="°C", writable=_within(TARGET_TEMPERATURE, "temperature"))
-    zone_req = enum(10717, Zone, writable=_member_of(Zone))
+    power_req = integer(10714)
+    mode_req = enum(10715, Mode)
+    t_req_req = gauge(10716, 0.1, unit="°C")
+    zone_req = enum(10717, Zone)
 
 
 class Settings(Component):

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import math
 from datetime import datetime
 
@@ -12,7 +11,6 @@ from modbus_connection.model import Component, Device
 from .const import (
     ALARMS,
     CIRCULATION_MODES,
-    SOURCE_SWITCH_DELAY,
     TARGET_TEMPERATURE,
     VENTILATION_MODES,
     AlarmDef,
@@ -64,12 +62,8 @@ class AtreaDevice(Device):
     properties below. A value reads as ``None`` until its component was polled.
     """
 
-    def __init__(
-        self, unit: ModbusUnit, *, source_switch_delay: float = SOURCE_SWITCH_DELAY
-    ) -> None:
+    def __init__(self, unit: ModbusUnit) -> None:
         super().__init__(unit)
-        #: Pause between writing a request register and the control-source flag.
-        self.source_switch_delay = source_switch_delay
         self.inputs_fast = InputsFast(unit)
         self.inputs_slow = InputsSlow(unit)
         self.clock = Clock(unit)
@@ -105,14 +99,15 @@ class AtreaDevice(Device):
 
     @property
     def power_req(self) -> PowerSetting | None:
-        """Current power request (H10714)."""
+        """The weekly program's current power request (H10714, read only)."""
         return self._power(self.control.power_req)
 
     def requested(self, parameter: Parameter) -> object | None:
         """The value last asked for: ``<p>_set`` under a manual source, else ``<p>_req``.
 
-        These are the registers ``async_set_*`` writes. The plain register follows
-        only once the unit has acted on the request, which can take a minute or two
+        ``async_set_*`` writes ``<p>_set`` and switches the source to manual;
+        ``<p>_req`` (the weekly program's request) is read only. The plain register
+        follows only once the unit has acted on the request, which can take a minute or two
         (mode Off to a running mode goes through start-up first). ``None`` while the
         source is unknown.
         """
@@ -357,22 +352,20 @@ class AtreaDevice(Device):
             raise UnexpectedDeviceValueError(f"regulation type is {raw}, expected 0-4") from None
 
     async def _async_write_controlled(self, parameter: Parameter, value: object) -> Source:
-        """Write ``value`` the way the PDF requires and return the source now in force.
+        """Write ``value`` to ``<p>_set`` and return the source now in force: manual.
 
-        The source is read fresh first. Manual: write ``<p>_set``. Weekly or
-        temporary: write ``<p>_req``, wait ``source_switch_delay``, then write
-        2 (temporary override) to the control source. The value in force is read
-        from the plain register, which is read only.
+        ``<p>_set`` is in force only under a manual source, so the source is read
+        fresh first and, if it is weekly or temporary, switched to manual right
+        after the value is written. The PDF's route for those sources (write
+        ``<p>_req``, then 2 to the source) does nothing on the real unit, so
+        ``<p>_req`` is never written. The value in force is read from the plain
+        register, which is read only.
         """
         source = await self.async_read_source(parameter)
-        if source is Source.MANUAL:
-            await self.control.write(f"{parameter.value}_set", value)
-            return Source.MANUAL
-        await self.control.write(f"{parameter.value}_req", value)
-        if self.source_switch_delay > 0:
-            await asyncio.sleep(self.source_switch_delay)
-        await self.control.write(f"src_{parameter.value}", Source.TEMPORARY)
-        return Source.TEMPORARY
+        await self.control.write(f"{parameter.value}_set", value)
+        if source is not Source.MANUAL:
+            await self.control.write(f"src_{parameter.value}", Source.MANUAL)
+        return Source.MANUAL
 
     async def async_set_mode(self, mode: Mode) -> Source:
         """Set the operating mode. Returns the control source now in force."""

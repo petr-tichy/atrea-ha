@@ -63,7 +63,7 @@ async def test_no_power_number_under_type_4(hass: HomeAssistant, setup: MockConf
     assert registry.async_get_entity_id("number", "atrea", "test-unit_power_percent") is None
 
 
-# ---- target temperature: manual and weekly route ----------------------------------------
+# ---- target temperature: manual source, and weekly switched to manual -------------------
 
 
 async def test_target_temperature_manual(
@@ -81,7 +81,7 @@ async def test_target_temperature_weekly(
     unit.holding[10702] = 1
     unit.requests.clear()
     await set_value(hass, setup, "target_temperature", 19)
-    assert [w[1:] for w in writes(unit)] == [(10716, 190), (10702, 2)]
+    assert [w[1:] for w in writes(unit)] == [(10710, 190), (10702, 0)]  # never H10716
     assert number(hass, setup, "target_temperature").state == "19.0"
 
 

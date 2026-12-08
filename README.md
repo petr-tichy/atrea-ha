@@ -13,10 +13,10 @@ configure.
 
 ## Requirements
 
-* **Home Assistant 2026.11 or newer** (tested on 2026.11.3). It needs the shared Modbus hub
-  (2026.9+), `modbus-connection` 4.12.7+ (what 2026.11.0 to 2026.11.2 ship; the library's and the
-  integration's tests pass on 4.12.7 and 4.12.8) and the `UnitOfRatio` unit constants of 2026.11.
-  Only 2026.11.3 was run; the earlier 2026.11 releases are covered by the `modbus-connection` check alone.
+* **Home Assistant 2026.11 or newer** (tested on 2026.11.0 and 2026.11.3). It needs the shared
+  Modbus hub (2026.9+), `modbus-connection` 4.12.7+ (what 2026.11.0 to 2026.11.2 ship; the
+  library's and the integration's tests pass on 4.12.7 and 4.12.8) and the `UnitOfRatio` unit
+  constants of 2026.11. The test suite runs against 2026.11.0, the oldest release supported.
 * The unit's Modbus TCP interface, reachable from Home Assistant.
 * **Only one client can hold the unit's TCP connection.** Stop FHEM and remove the `modbus:`
   hub of `atrea.yaml` first, or setup fails with "cannot connect".
@@ -90,15 +90,18 @@ the value in force apart: the selects and numbers show the **request** (the manu
 under a manual source, the request register otherwise), and the sensors **Current mode**,
 **Current zone** and **Current power** show the value in force. The two differ while the
 unit acts on a change (from Off it goes through start-up first, a minute or two), and power
-is 0 in force while the mode is Off. The selects and numbers write the way the PDF says,
-deciding by the control source **read fresh from the unit** before every write:
+is 0 in force while the mode is Off. The selects and numbers write only the manual register
+(H10708-H10711), deciding by the control source **read fresh from the unit** before every
+write:
 
 * source manual: write the manual register;
-* source weekly or temporary: write the request register, wait 5 seconds (the PDF's
-  warning about batched writes), then write 2 (temporary override) to the control source.
+* source weekly or temporary: write the manual register, then 0 (manual) to the control
+  source.
 
-So changing the mode while the weekly program runs takes about 5 seconds to return, and
-leaves the unit in "temporary" until the next interval of the program. The **... control**
+The request registers (H10714-H10717) are read only. The PDF says to write the request and
+then 2 (temporary) to the control source, but on the real unit writing them does nothing.
+So changing the mode while the weekly program runs leaves that parameter in manual control
+until it is switched back. The **... control**
 selects switch a parameter between manual, weekly program and temporary. A source value the
 PDF does not define stops the write, since guessing the route could write the wrong register.
 
@@ -123,17 +126,24 @@ the next change of summer time before relying on the button.
 
 ## Not verified on the real unit
 
-Every address this integration **reads** was verified against the real unit. **No write has
-been tried on the real unit yet.** Writes are tested against a fake TCP unit with the real
-client, which proves the framing and the order of requests, not that the unit accepts them.
-Try them one at a time, in manual control first.
+Every address this integration **reads** was verified against the real unit. The PDF's
+weekly route did nothing on it: writing the request registers (H10714-H10717) changed
+nothing, so the integration no longer writes them. The route that replaced it works for all
+four parameters: from a weekly source, writing the manual register and then 0 to the control
+source put the new mode, zone, power or target temperature in force within 2 seconds, and
+the request register followed it; writing 1 back returned to the weekly program as quickly.
+While a forced state is active (H10712, **Forced state**, for example D2) the unit runs what
+the input forces, so a change shows in the **Current ...** sensors only once it ends. The
+other writes are tested against a fake TCP unit with the real client, which proves the
+framing and the order of requests, not that the unit accepts them. Try them one at a time,
+in manual control first.
 
 | item                                                                            | basis                 |
 |---------------------------------------------------------------------------------|-----------------------|
-| manual route: mode, zone, power, target temperature                             | FHEM did this         |
-| weekly route (request register, then 2 to the control source)                   | PDF only              |
+| manual route: mode, zone, power, target temperature                             | FHEM did this; real unit (power) |
+| weekly or temporary source: manual register, then 0 to the control source       | real unit, from weekly |
 | power codes 10-38 writable under regulation type 4                              | PDF only              |
-| the control source selects                                                      | FHEM wrote three of four |
+| the control source selects (manual / weekly)                                    | real unit; temporary untried |
 | season switching, season temperature, filter period                             | PDF only              |
 | T-Ch diff, maximum supply air, bivalence temperature                            | FHEM did this         |
 | T-Ch offset (H11209) and its +-10 range                                         | FHEM only; range is a guess |
@@ -141,7 +151,8 @@ Try them one at a time, in manual control first.
 | regulation types 0-3 on a real unit                                             | PDF only              |
 
 Not exposed on their own: the manual-value and request registers (`*_set`, `*_req`; the
-selects and numbers show whichever the control source makes the request), the unit time zone
+selects and numbers show whichever the control source makes the request, and `*_req` is
+never written), the unit time zone
 as a writable value, the unexplained register H10713, and the 16 alarm bits the PDF does
 not name beyond their address.
 
@@ -181,8 +192,8 @@ integration.
 
 ```
 pip install -r requirements_test.txt        # on Python 3.14 or later
-pip install homeassistant==2026.11.3        # the test package pins 2026.10.4; ignore pip's warning
-pytest                                      # 169 tests, about 10 s
+pip install homeassistant==2026.11.0        # the test package pins 2026.10.4; ignore pip's warning
+pytest                                      # 178 tests, about 10 s
 ```
 
 The integration needs Home Assistant 2026.11, but the newest
@@ -201,7 +212,7 @@ T-diff sign, the config flow's RD5 check, the clock zone, the stale-entity clean
 post-write refresh and the lock coil.
 
 `pytest-homeassistant-custom-component` has no release for Home Assistant 2026.11 yet (the
-latest, 0.13.375, is built for 2026.10.4), so it is installed over 2026.11.3 and
+latest, 0.13.375, is built for 2026.10.4), so it is installed over 2026.11.0 and
 `ha_first.py` (loaded by `pyproject.toml`) works around the two things that break its
 import. Delete it once a matching release exists. A test cannot move the clock with
 `async_fire_time_changed`, which also fires the Modbus transport's own timers, so polling

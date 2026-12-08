@@ -127,8 +127,9 @@ class FakeRD5(FakeUnit):
     """A ``FakeUnit`` that also follows the PDF's control rules.
 
     The plain register (H10704-H10707, read only on the real unit) takes the value that
-    is written to ``<p>_set`` while the source is manual, and the value in ``<p>_req``
-    once 2 is written to ``src_<p>``. Writing ``<p>_req`` alone changes nothing visible.
+    is written to ``<p>_set`` while the source is manual, the value in ``<p>_set`` once 0
+    (manual) is written to ``src_<p>``, and the value in ``<p>_req`` once 2 is.
+    ``<p>_req`` itself is read only, as writing it does nothing on the real unit.
     """
 
     def _process(self, pdu: bytes) -> bytes:
@@ -145,7 +146,7 @@ class FakeRD5(FakeUnit):
 
     def _follow(self, address: int) -> None:
         for plain, manual, weekly, source in CONTROL_REGISTERS.values():
-            if address == manual and self.holding[source] == 0:
+            if address in (manual, source) and self.holding[source] == 0:
                 self.holding[plain] = self.holding[manual]
             elif address == source and self.holding[source] == 2:
                 self.holding[plain] = self.holding[weekly]

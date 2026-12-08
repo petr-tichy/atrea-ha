@@ -103,35 +103,40 @@ async def test_manual_source_writes_the_set_register(
     assert state(hass, setup, key) == shown  # read back after the write
 
 
-# ---- weekly program: write *_req, then 2 to the control source -------------------------
+# ---- weekly or temporary: write *_set, then switch the source to manual ----------------
+# Writing *_req (H10714-H10717) does nothing on the real unit, so it is never written.
 
 
+@pytest.mark.parametrize("current_source", [1, 2], ids=["weekly", "temporary"])
 @pytest.mark.parametrize(
-    ("key", "option", "req", "value", "source", "plain"),
+    ("key", "option", "manual", "value", "source", "plain"),
     [
-        ("mode", "circulation", 10715, 4, 10701, 10705),
-        ("zone", "sz1", 10717, 0, 10703, 10707),
-        ("power_level", "v_max", 10714, 12, 10700, 10704),
+        ("mode", "circulation", 10709, 4, 10701, 10705),
+        ("zone", "sz1", 10711, 0, 10703, 10707),
+        ("power_level", "v_max", 10708, 12, 10700, 10704),
     ],
 )
-async def test_weekly_source_writes_the_request_then_the_source(
+async def test_other_sources_write_the_manual_value_then_switch_to_manual(
     hass: HomeAssistant,
     setup: MockConfigEntry,
     unit: FakeUnit,
     key: str,
     option: str,
-    req: int,
+    manual: int,
     value: int,
     source: int,
     plain: int,
+    current_source: int,
 ) -> None:
-    unit.holding[source] = 1  # weekly program
+    unit.holding[source] = current_source
     unit.requests.clear()
     await select(hass, setup, key, option)
 
-    assert [w[1:] for w in writes(unit)] == [(req, value), (source, 2)]  # in this order
+    assert [w[1:] for w in writes(unit)] == [(manual, value), (source, 0)]  # in this order
     assert unit.holding[plain] == value
-    assert unit.holding[source] == 2
+    assert unit.holding[source] == 0
+    assert state(hass, setup, key) == option
+    assert state(hass, setup, f"{key.removesuffix('_level')}_source") == "manual"
 
 
 # ---- the control source itself, and the season ----------------------------------------

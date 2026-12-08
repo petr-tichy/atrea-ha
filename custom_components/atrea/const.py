@@ -22,10 +22,6 @@ DEFAULT_SLOW_INTERVAL = 300  # settings, inputs_slow: 9 requests
 ALARMS_INTERVAL = 60  # 1 request
 CLOCK_INTERVAL = 3600  # 1 request
 
-#: Pause between writing a weekly-program request and the control-source flag (PDF).
-#: Patched to 0 in tests.
-SOURCE_SWITCH_DELAY = 5.0
-
 #: The unit's time-zone setting (H11400) as an IANA zone: the PDF's table, in its order.
 #: The unit's clock shows local time of this zone, not of the Home Assistant instance.
 TIME_ZONES: dict[int, str] = dict(
