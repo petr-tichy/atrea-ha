@@ -324,6 +324,255 @@
       },
       "digital_input_4": {
         "name": "Digital input D4"
+      },
+      "alarm_d11100": {
+        "name": "Unit overheating"
+      },
+      "alarm_d11101": {
+        "name": "Unit orientation not set"
+      },
+      "alarm_d11102": {
+        "name": "Heater type not set"
+      },
+      "alarm_d11103": {
+        "name": "2nd frost protection"
+      },
+      "alarm_d11104": {
+        "name": "STP contact active"
+      },
+      "alarm_d11105": {
+        "name": "Pressure sensor DP1 fault"
+      },
+      "alarm_d11106": {
+        "name": "Pressure sensor DP2 fault"
+      },
+      "alarm_d11107": {
+        "name": "Sensor TU1 fault"
+      },
+      "alarm_d11108": {
+        "name": "Sensor TU2 fault"
+      },
+      "alarm_d11109": {
+        "name": "Sensor TEa fault"
+      },
+      "alarm_d11110": {
+        "name": "Sensor TEb fault"
+      },
+      "alarm_d11111": {
+        "name": "Sensor TA2 fault"
+      },
+      "alarm_d11112": {
+        "name": "RD-IO communication fault"
+      },
+      "alarm_d11113": {
+        "name": "RD4-flow communication fault"
+      },
+      "alarm_d11114": {
+        "name": "Unbalanced flow"
+      },
+      "alarm_d11115": {
+        "name": "1st frost protection"
+      },
+      "alarm_d11116": {
+        "name": "Indoor sensor fault"
+      },
+      "alarm_d11117": {
+        "name": "Heat exchanger freezing"
+      },
+      "alarm_d11118": {
+        "name": "Heat exchanger defrosting"
+      },
+      "alarm_d11119": {
+        "name": "High tariff"
+      },
+      "alarm_d11120": {
+        "name": "Insufficient flow"
+      },
+      "alarm_d11121": {
+        "name": "Insufficient primary heating output"
+      },
+      "alarm_d11122": {
+        "name": "Clogged filter"
+      },
+      "alarm_d11123": {
+        "name": "AI input IN1 fault"
+      },
+      "alarm_d11124": {
+        "name": "AI input IN2 fault"
+      },
+      "alarm_d11125": {
+        "name": "AI input INk1/1 fault"
+      },
+      "alarm_d11126": {
+        "name": "AI input INk2/1 fault"
+      },
+      "alarm_d11127": {
+        "name": "AI input INk3/1 fault"
+      },
+      "alarm_d11128": {
+        "name": "AI input INk4/1 fault"
+      },
+      "alarm_d11129": {
+        "name": "AI input INk1/2 fault"
+      },
+      "alarm_d11130": {
+        "name": "AI input INk2/2 fault"
+      },
+      "alarm_d11131": {
+        "name": "AI input INk3/2 fault"
+      },
+      "alarm_d11132": {
+        "name": "AI input INk4/2 fault"
+      },
+      "alarm_d11136": {
+        "name": "Sensor T-ODA fault (internal)"
+      },
+      "alarm_d11140": {
+        "name": "Unit not commissioned"
+      },
+      "alarm_d11141": {
+        "name": "Configuration file missing"
+      },
+      "alarm_d11142": {
+        "name": "Alternative configuration file"
+      },
+      "alarm_d11143": {
+        "name": "Insufficient preheating output"
+      },
+      "alarm_d11144": {
+        "name": "Invalid heater combination"
+      },
+      "alarm_d11145": {
+        "name": "Pressure sensor DP3 fault"
+      },
+      "alarm_d11146": {
+        "name": "External pressure sensor fault"
+      },
+      "alarm_d11147": {
+        "name": "Module RD5-K/1 fault"
+      },
+      "alarm_d11148": {
+        "name": "Module RD5-K/2 fault"
+      },
+      "alarm_d11149": {
+        "name": "Heat pump defrosting"
+      },
+      "alarm_d11150": {
+        "name": "Sensor TRk1 fault (module 1)"
+      },
+      "alarm_d11151": {
+        "name": "Sensor TRk2 fault (module 1)"
+      },
+      "alarm_d11152": {
+        "name": "Sensor TRk3 fault (module 1)"
+      },
+      "alarm_d11153": {
+        "name": "Sensor TRk4 fault (module 1)"
+      },
+      "alarm_d11154": {
+        "name": "Sensor TRk5 fault (module 1)"
+      },
+      "alarm_d11155": {
+        "name": "Sensor TRk1 fault (module 2)"
+      },
+      "alarm_d11156": {
+        "name": "Sensor TRk2 fault (module 2)"
+      },
+      "alarm_d11157": {
+        "name": "Sensor TRk3 fault (module 2)"
+      },
+      "alarm_d11158": {
+        "name": "Sensor TRk4 fault (module 2)"
+      },
+      "alarm_d11159": {
+        "name": "Sensor TRk5 fault (module 2)"
+      },
+      "alarm_d11160": {
+        "name": "Firmware update in progress"
+      },
+      "alarm_d11161": {
+        "name": "Firmware update failed"
+      },
+      "alarm_d11162": {
+        "name": "Invalid cooler configuration"
+      },
+      "alarm_d11163": {
+        "name": "Trial operation active"
+      },
+      "alarm_d11164": {
+        "name": "Trial operation expired"
+      },
+      "alarm_d11165": {
+        "name": "Emergency mode active"
+      },
+      "alarm_d11166": {
+        "name": "Frost protection (capillary)"
+      },
+      "alarm_d11167": {
+        "name": "Frost protection configuration"
+      },
+      "alarm_d11168": {
+        "name": "Unit learning not finished"
+      },
+      "alarm_d11169": {
+        "name": "T-ODA temperature sensor fault"
+      },
+      "alarm_d11170": {
+        "name": "T-ETA/T-IDA temperature sensor fault"
+      },
+      "alarm_d11171": {
+        "name": "Cooling not available"
+      },
+      "alarm_d11172": {
+        "name": "Heating not available"
+      },
+      "alarm_d11173": {
+        "name": "Evaporation active"
+      },
+      "alarm_d11174": {
+        "name": "Increased power during heat-up"
+      },
+      "alarm_d11175": {
+        "name": "Invalid air flow settings"
+      },
+      "alarm_d11183": {
+        "name": "Filter replacement interval"
+      },
+      "alarm_d11184": {
+        "name": "Filter test configuration"
+      },
+      "alarm_d11185": {
+        "name": "Running is blocked"
+      },
+      "alarm_d11188": {
+        "name": "RD5-TZ/RG communication fault"
+      },
+      "alarm_d11189": {
+        "name": "Maximum temperature T1/T2"
+      },
+      "alarm_d11190": {
+        "name": "Sensor T1 fault (RD5-TZ)"
+      },
+      "alarm_d11191": {
+        "name": "Sensor T2 fault (RD5-TZ)"
+      },
+      "alarm_d11192": {
+        "name": "Sensor T3 fault (RD5-TZ)"
+      },
+      "alarm_d11193": {
+        "name": "Sensor T4 fault (RD5-TZ)"
+      },
+      "alarm_d11194": {
+        "name": "Sensor T5 fault (RD5-TZ)"
+      },
+      "alarm_d11195": {
+        "name": "Sensor T7s fault (RD5-TZ)"
+      },
+      "alarm_d11196": {
+        "name": "UV-C lamp replacement interval"
+      },
+      "alarm_d11197": {
+        "name": "Insufficient heat pump output"
       }
     },
     "select": {

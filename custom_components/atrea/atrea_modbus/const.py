@@ -235,7 +235,7 @@ POWER_PERCENT_LIMITS: dict[RegulationType, Limit] = {
 
 
 # ---------------------------------------------------------------------------
-# Alarms and warnings: discrete inputs D11100-D11169
+# Alarms and warnings: discrete inputs D11100-D11197
 # ---------------------------------------------------------------------------
 
 
@@ -244,6 +244,10 @@ class AlarmKind(StrEnum):
 
     ALARM = "alarm"
     WARNING = "warning"
+
+
+#: Bits from here on are read on their own, so a unit without them keeps the others.
+FIRST_EXTRA_ALARM = 11170
 
 
 @dataclass(frozen=True, slots=True)
@@ -256,8 +260,13 @@ class AlarmDef:
 
     @property
     def key(self) -> str:
-        """Field name on ``AtreaDevice.alarms``."""
+        """Field name on the component that reads the bit."""
         return f"d{self.address}"
+
+    @property
+    def component(self) -> str:
+        """Name of the ``AtreaDevice`` component that reads the bit."""
+        return "alarms" if self.address < FIRST_EXTRA_ALARM else "alarms_extra"
 
     @property
     def label(self) -> str:
@@ -299,7 +308,7 @@ _NAMES: dict[int, str] = {
     11130: "AI input INk2/2 fault",
     11131: "AI input INk3/2 fault",
     11132: "AI input INk4/2 fault",
-    11136: "Sensor T-ODA fault",  # [not in PDF] name from the unit's web UI
+    11136: "Sensor T-ODA fault (internal)",  # [not in PDF] name from the unit's web UI
     11140: "Unit not commissioned",
     11141: "Configuration file missing",
     11142: "Alternative configuration file",
@@ -329,11 +338,32 @@ _NAMES: dict[int, str] = {
     11166: "Frost protection (capillary)",  # [not in PDF] name from the unit's web UI
     11167: "Frost protection configuration",  # [not in PDF] name from the unit's web UI
     11168: "Unit learning not finished",  # [not in PDF] name from the unit's web UI
-    # [not in PDF] Czech web UI; the English one says "T-ODA temperature sensor failure"
-    11169: "Modbus communication fault",
+    # [not in PDF] name from the unit's web UI; older Czech texts say "Modbus communication fault"
+    11169: "T-ODA temperature sensor fault",
+    # 11170-11197 [not in PDF]: names and kinds from the unit's web UI (texts, params.xml)
+    11170: "T-ETA/T-IDA temperature sensor fault",
+    11171: "Cooling not available",
+    11172: "Heating not available",
+    11173: "Evaporation active",
+    11174: "Increased power during heat-up",
+    11175: "Invalid air flow settings",
+    11183: "Filter replacement interval",
+    11184: "Filter test configuration",
+    11185: "Running is blocked",
+    11188: "RD5-TZ/RG communication fault",
+    11189: "Maximum temperature T1/T2",
+    11190: "Sensor T1 fault (RD5-TZ)",
+    11191: "Sensor T2 fault (RD5-TZ)",
+    11192: "Sensor T3 fault (RD5-TZ)",
+    11193: "Sensor T4 fault (RD5-TZ)",
+    11194: "Sensor T5 fault (RD5-TZ)",
+    11195: "Sensor T7s fault (RD5-TZ)",
+    11196: "UV-C lamp replacement interval",
+    11197: "Insufficient heat pump output",
 }
 
-# (first, last, kind), inclusive. 11133-11135 and 11137-11139 do not exist.
+# (first, last, kind), inclusive. 11133-11135, 11137-11139,
+# 11176-11182 and 11186-11187 have no meaning.
 _KINDS: tuple[tuple[int, int, AlarmKind], ...] = (
     (11100, 11116, AlarmKind.ALARM),
     (11117, 11132, AlarmKind.WARNING),
@@ -347,7 +377,16 @@ _KINDS: tuple[tuple[int, int, AlarmKind], ...] = (
     (11161, 11162, AlarmKind.ALARM),
     (11163, 11165, AlarmKind.WARNING),
     (11166, 11167, AlarmKind.ALARM),
-    (11168, 11169, AlarmKind.WARNING),
+    (11168, 11168, AlarmKind.WARNING),
+    (11169, 11170, AlarmKind.ALARM),  # 11170-11197 [not in PDF]
+    (11171, 11171, AlarmKind.WARNING),
+    (11172, 11172, AlarmKind.ALARM),
+    (11173, 11174, AlarmKind.WARNING),
+    (11175, 11175, AlarmKind.ALARM),
+    (11183, 11184, AlarmKind.WARNING),
+    (11185, 11185, AlarmKind.ALARM),
+    (11188, 11195, AlarmKind.ALARM),
+    (11196, 11197, AlarmKind.WARNING),
 )
 
 ALARMS: tuple[AlarmDef, ...] = tuple(

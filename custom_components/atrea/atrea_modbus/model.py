@@ -16,6 +16,7 @@ control        holding     H10700-H10717: sources, values in force, set, request
 settings       holding     regulation type, thresholds, filter period, season
 io             coil+disc.  relays, digital inputs, communication flags
 alarms         discrete    D11100-D11169
+alarms_extra   discrete    D11170-D11197  [not in PDF]
 commands       holding+C   write-only: clock set, clock sync, alarm reset
 =============  ==========  ======================================================
 
@@ -339,7 +340,34 @@ class Alarms(Component):
     d11166 = discrete_input(11166)  # alarm: D11166
     d11167 = discrete_input(11167)  # alarm: D11167
     d11168 = discrete_input(11168)  # warning: D11168
-    d11169 = discrete_input(11169)  # warning: D11169
+    d11169 = discrete_input(11169)  # alarm: D11169
+
+
+class AlarmsExtra(Component):
+    """Alarm and warning bits D11170-D11197, [not in PDF]; known from the web UI.
+
+    Apart from ``Alarms`` because a unit that refuses them would fail that whole block.
+    """
+
+    d11170 = discrete_input(11170)  # alarm: T-ETA/T-IDA temperature sensor fault
+    d11171 = discrete_input(11171)  # warning: Cooling not available
+    d11172 = discrete_input(11172)  # alarm: Heating not available
+    d11173 = discrete_input(11173)  # warning: Evaporation active
+    d11174 = discrete_input(11174)  # warning: Increased power during heat-up
+    d11175 = discrete_input(11175)  # alarm: Invalid air flow settings
+    d11183 = discrete_input(11183)  # warning: Filter replacement interval
+    d11184 = discrete_input(11184)  # warning: Filter test configuration
+    d11185 = discrete_input(11185)  # alarm: Running is blocked
+    d11188 = discrete_input(11188)  # alarm: RD5-TZ/RG communication fault
+    d11189 = discrete_input(11189)  # alarm: Maximum temperature T1/T2
+    d11190 = discrete_input(11190)  # alarm: Sensor T1 fault (RD5-TZ)
+    d11191 = discrete_input(11191)  # alarm: Sensor T2 fault (RD5-TZ)
+    d11192 = discrete_input(11192)  # alarm: Sensor T3 fault (RD5-TZ)
+    d11193 = discrete_input(11193)  # alarm: Sensor T4 fault (RD5-TZ)
+    d11194 = discrete_input(11194)  # alarm: Sensor T5 fault (RD5-TZ)
+    d11195 = discrete_input(11195)  # alarm: Sensor T7s fault (RD5-TZ)
+    d11196 = discrete_input(11196)  # warning: UV-C lamp replacement interval
+    d11197 = discrete_input(11197)  # warning: Insufficient heat pump output
 
 
 class Commands(Component):

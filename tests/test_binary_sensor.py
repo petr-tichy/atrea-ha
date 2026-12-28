@@ -5,12 +5,13 @@ from __future__ import annotations
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from homeassistant.const import STATE_OFF, STATE_ON
+from custom_components.atrea.atrea_modbus import ALARMS, AlarmDef, AlarmKind
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_registry import RegistryEntryDisabler
 
-from .conftest import entity_id
+from .conftest import entity_id, setup_entry
 from .fake_unit import FakeUnit
 
 ENABLED = (
@@ -121,3 +122,47 @@ async def test_alarm_and_warning_are_separate(
     unit.discrete[11100] = True  # alarm: unit overheating
     await refresh(hass, setup, "alarms")
     assert value(hass, setup, "any_alarm") == STATE_ON
+
+
+async def test_t_oda_sensor_fault_is_an_alarm(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    unit.discrete[11169] = True
+    await refresh(hass, setup, "alarms")
+    assert value(hass, setup, "any_alarm") == STATE_ON
+    assert value(hass, setup, "any_warning") == STATE_OFF
+    state = hass.states.get(entity_id(hass, setup, "sensor", "active_alarms"))
+    assert state.attributes["alarms"] == ["alarm: T-ODA temperature sensor fault"]
+
+
+async def test_every_alarm_bit_has_its_own_sensor(
+    hass: HomeAssistant, setup: MockConfigEntry, unit: FakeUnit
+) -> None:
+    async def on() -> set[AlarmDef]:
+        await refresh(hass, setup, "alarms")
+        return {a for a in ALARMS if value(hass, setup, f"alarm_{a.key}") == STATE_ON}
+
+    assert len(ALARMS) == 83
+    assert await on() == set()
+    for alarm in ALARMS:
+        unit.discrete[alarm.address] = True
+        assert await on() == {alarm}
+        is_alarm = alarm.kind is AlarmKind.ALARM
+        assert value(hass, setup, "any_alarm") == (STATE_ON if is_alarm else STATE_OFF)
+        assert value(hass, setup, "any_warning") == (STATE_OFF if is_alarm else STATE_ON)
+        unit.discrete[alarm.address] = False
+
+
+async def test_a_unit_without_the_extra_bits_keeps_the_others(
+    hass: HomeAssistant, entry: MockConfigEntry, unit: FakeUnit
+) -> None:
+    for address in range(11170, 11198):
+        del unit.discrete[address]
+    unit.discrete[11122] = True  # warning: clogged filter
+    await setup_entry(hass, entry)
+    assert value(hass, entry, "alarm_d11183") == STATE_UNAVAILABLE
+    assert value(hass, entry, "alarm_d11122") == STATE_ON
+    assert value(hass, entry, "any_warning") == STATE_ON
+    assert value(hass, entry, "any_alarm") == STATE_OFF
+    await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()

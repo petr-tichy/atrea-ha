@@ -26,6 +26,7 @@ from .exceptions import UnexpectedDeviceValueError
 from .model import (
     IO,
     Alarms,
+    AlarmsExtra,
     Clock,
     Commands,
     Control,
@@ -40,7 +41,7 @@ from .power import PowerSetting, decode_power, validate_power
 #: intervals in seconds, and requests on the wire for the default block planning
 #: (a live unit answered each of them in about 0.24 s over a long tunnel):
 POLL_FAST = ("inputs_fast", "outputs", "control", "io")  #: 30 s,   8 requests
-POLL_ALARMS = ("alarms",)  #: 60 s,   1 request
+POLL_ALARMS = ("alarms", "alarms_extra")  #: 60 s,   2 requests
 POLL_SLOW = ("settings", "inputs_slow")  #: 300 s, 9 requests
 POLL_CLOCK = ("clock",)  #: 3600 s, 1 request
 POLL_ALL = (*POLL_FAST, *POLL_ALARMS, *POLL_SLOW, *POLL_CLOCK)
@@ -72,6 +73,7 @@ class AtreaDevice(Device):
         self.settings = Settings(unit)
         self.io = IO(unit)
         self.alarms = Alarms(unit)
+        self.alarms_extra = AlarmsExtra(unit)
         self.commands = Commands(unit)  # write-only, not part of any poll group
 
     # ------------------------------------------------------------------
@@ -295,7 +297,9 @@ class AtreaDevice(Device):
 
     def alarm_state(self, definition: AlarmDef) -> bool | None:
         """State of one alarm / warning bit."""
-        state: bool | None = getattr(self.alarms, definition.key)
+        state: bool | None = getattr(
+            getattr(self, definition.component), definition.key
+        )
         return state
 
     @property

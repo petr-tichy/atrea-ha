@@ -138,7 +138,10 @@ async def test_one_failing_component_only_takes_its_entities(
 async def test_a_group_that_answers_nothing_is_one_failed_update(
     hass: HomeAssistant, entry: MockConfigEntry, unit: FakeUnit
 ) -> None:
-    del unit.discrete[11150]  # the alarm block is read as one request and now fails
+    del unit.discrete[11150]  # each alarm block fails as a whole over one missing bit
+    del unit.discrete[11190]
+    del unit.discrete[11183]
+    del unit.discrete[11170]
     await setup_entry(hass, entry)
     assert entry.state is ConfigEntryState.LOADED  # only the first group has to answer
     states = hass.states
@@ -150,7 +153,7 @@ async def test_a_group_that_answers_nothing_is_one_failed_update(
     )
     assert states.get(entity_id(hass, entry, "sensor", "t_oda")).state == "-1.1"
 
-    unit.discrete[11150] = False
+    unit.discrete |= dict.fromkeys((11150, 11170, 11183, 11190), False)
     await entry.runtime_data.alarms.async_refresh()
     await hass.async_block_till_done()
     assert states.get(entity_id(hass, entry, "binary_sensor", "any_alarm")).state == "off"

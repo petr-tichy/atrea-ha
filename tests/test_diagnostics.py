@@ -47,11 +47,27 @@ async def test_diagnostics(
         ("holding", "10510"),  # regulation type
         ("coil", "10215"),  # SE
         ("discrete", "11100"),  # first alarm
-        ("discrete", "11169"),  # last alarm
+        ("discrete", "11169"),  # last alarm of the PDF's block
+        ("discrete", "11197"),  # last alarm
         ("input", "9"),  # clock seconds
     ):
         assert address in raw[space], (space, address)
     assert "10905" not in raw["holding"]  # clock set is write-only
+
+
+async def test_diagnostics_keep_the_dump_without_the_extra_alarms(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    setup: MockConfigEntry,
+    unit: Any,
+) -> None:
+    assert await async_setup_component(hass, "diagnostics", {})
+    for address in range(11170, 11198):
+        del unit.discrete[address]
+    result = await get_diagnostics_for_config_entry(hass, hass_client, setup)
+    assert result["read_error"] is not None
+    assert "11169" in result["raw"]["discrete"]
+    assert "11183" not in result["raw"]["discrete"]
 
 
 async def test_diagnostics_survive_a_dead_link(

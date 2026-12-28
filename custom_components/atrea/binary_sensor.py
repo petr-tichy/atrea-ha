@@ -15,7 +15,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .atrea_modbus import AtreaDevice
+from .atrea_modbus import ALARMS, AlarmDef, AtreaDevice
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription
 
@@ -41,6 +41,19 @@ def _raw(
         entity_registry_enabled_default=False,
         value_fn=value_fn,
         **kw,  # type: ignore[arg-type]
+    )
+
+
+def _alarm(alarm: AlarmDef) -> AtreaBinarySensorEntityDescription:
+    """One alarm or warning bit, on by default so that each has its own history."""
+    key = f"alarm_{alarm.key}"
+    return AtreaBinarySensorEntityDescription(
+        key=key,
+        translation_key=key,
+        components=(alarm.component,),
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d: d.alarm_state(alarm),
     )
 
 
@@ -117,6 +130,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[AtreaBinarySensorEntityDescription, ...] = (
     _raw("digital_input_2", "io", lambda d: d.io.in_d2),
     _raw("digital_input_3", "io", lambda d: d.io.in_d3),
     _raw("digital_input_4", "io", lambda d: d.io.in_d4),
+    *(_alarm(alarm) for alarm in ALARMS),
 )
 
 

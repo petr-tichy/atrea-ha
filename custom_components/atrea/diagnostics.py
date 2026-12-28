@@ -11,10 +11,18 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 
-from .atrea_modbus import POLL_ALL
+from .atrea_modbus import POLL_ALL, AtreaDevice
 from .coordinator import AtreaConfigEntry
 
 TO_REDACT = {CONF_HOST}
+
+
+async def _read_raw(device: AtreaDevice, group: tuple[str, ...]) -> dict[str, dict[str, Any]]:
+    """The registers of ``group`` by space, with addresses as JSON keys."""
+    return {
+        space: {str(address): value for address, value in registers.items()}
+        for space, registers in (await device.async_read_raw(group)).items()
+    }
 
 
 async def async_get_config_entry_diagnostics(
@@ -30,10 +38,10 @@ async def async_get_config_entry_diagnostics(
     raw: dict[str, Any] | None = None
     read_error: str | None = None
     try:
-        raw = {
-            space: {str(address): value for address, value in registers.items()}
-            for space, registers in (await device.async_read_raw(POLL_ALL)).items()
-        }
+        raw = await _read_raw(device, tuple(name for name in POLL_ALL if name != "alarms_extra"))
+        # Last and on its own: a unit that refuses these bits keeps the rest of the dump.
+        for space, registers in (await _read_raw(device, ("alarms_extra",))).items():
+            raw.setdefault(space, {}).update(registers)
     except ModbusError as err:
         read_error = type(err).__name__
 

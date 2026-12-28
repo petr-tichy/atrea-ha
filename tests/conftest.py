@@ -33,8 +33,12 @@ def _allow_localhost(socket_enabled: None) -> None:
 
 @pytest.fixture
 def snapshot() -> dict[str, Any]:
-    """The raw register dump of the real unit (mode off)."""
+    """The raw register dump of the real unit (mode off).
+
+    D11170-D11197 were not in the Modbus dump; the unit's web UI showed all of them as 0.
+    """
     data: dict[str, Any] = json.loads(SNAPSHOT.read_text())
+    data["discrete"] |= {str(address): False for address in range(11170, 11198)}
     return data
 
 

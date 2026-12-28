@@ -12,6 +12,7 @@ import pytest
 
 from custom_components.atrea import binary_sensor, button, number, select, sensor, switch
 from custom_components.atrea.atrea_modbus import (
+    ALARMS,
     ForcedState,
     Mode,
     PowerLevel,
@@ -87,6 +88,12 @@ def test_entities_with_options_match_their_enum() -> None:
     by_key = {(p, d.translation_key): d for p, ds in DESCRIPTIONS.items() for d in ds}
     for (platform, key), enum in ENUMS.items():
         assert by_key[(platform, key)].options == [option_slug(m) for m in enum], (platform, key)
+
+
+def test_alarm_sensors_are_named_like_the_alarms() -> None:
+    names = EN["entity"]["binary_sensor"]
+    for alarm in ALARMS:
+        assert names[f"alarm_{alarm.key}"]["name"] == alarm.label
 
 
 def test_entity_keys_are_unique_per_platform() -> None:

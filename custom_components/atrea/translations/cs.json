@@ -324,6 +324,255 @@
       },
       "digital_input_4": {
         "name": "Digitální vstup D4"
+      },
+      "alarm_d11100": {
+        "name": "Přehřátí jednotky"
+      },
+      "alarm_d11101": {
+        "name": "Nenastavena orientace"
+      },
+      "alarm_d11102": {
+        "name": "Nenastaven typ ohřívače"
+      },
+      "alarm_d11103": {
+        "name": "2. mrazová ochrana"
+      },
+      "alarm_d11104": {
+        "name": "STP kontakt aktivní"
+      },
+      "alarm_d11105": {
+        "name": "Porucha manometru DP1"
+      },
+      "alarm_d11106": {
+        "name": "Porucha manometru DP2"
+      },
+      "alarm_d11107": {
+        "name": "Porucha čidla TU1"
+      },
+      "alarm_d11108": {
+        "name": "Porucha čidla TU2"
+      },
+      "alarm_d11109": {
+        "name": "Porucha čidla TEa"
+      },
+      "alarm_d11110": {
+        "name": "Porucha čidla TEb"
+      },
+      "alarm_d11111": {
+        "name": "Porucha čidla TA2"
+      },
+      "alarm_d11112": {
+        "name": "Porucha komunikace s RD-IO"
+      },
+      "alarm_d11113": {
+        "name": "Porucha komunikace s RD4-flow"
+      },
+      "alarm_d11114": {
+        "name": "Nevyrovnaný průtok"
+      },
+      "alarm_d11115": {
+        "name": "1. mrazová ochrana"
+      },
+      "alarm_d11116": {
+        "name": "Porucha čidla v prostoru"
+      },
+      "alarm_d11117": {
+        "name": "Zámraz rekuperátoru"
+      },
+      "alarm_d11118": {
+        "name": "Odmražování rekuperátoru"
+      },
+      "alarm_d11119": {
+        "name": "Vysoký tarif"
+      },
+      "alarm_d11120": {
+        "name": "Nedostatečný průtok"
+      },
+      "alarm_d11121": {
+        "name": "Nedostatečný výkon 1.topení"
+      },
+      "alarm_d11122": {
+        "name": "Zanesený filtr"
+      },
+      "alarm_d11123": {
+        "name": "Porucha AI vstupu IN1"
+      },
+      "alarm_d11124": {
+        "name": "Porucha AI vstupu IN2"
+      },
+      "alarm_d11125": {
+        "name": "Porucha AI vstupu INk1/1"
+      },
+      "alarm_d11126": {
+        "name": "Porucha AI vstupu INk2/1"
+      },
+      "alarm_d11127": {
+        "name": "Porucha AI vstupu INk3/1"
+      },
+      "alarm_d11128": {
+        "name": "Porucha AI vstupu INk4/1"
+      },
+      "alarm_d11129": {
+        "name": "Porucha AI vstupu INk1/2"
+      },
+      "alarm_d11130": {
+        "name": "Porucha AI vstupu INk2/2"
+      },
+      "alarm_d11131": {
+        "name": "Porucha AI vstupu INk3/2"
+      },
+      "alarm_d11132": {
+        "name": "Porucha AI vstupu INk4/2"
+      },
+      "alarm_d11136": {
+        "name": "Porucha čidla T-ODA (interní)"
+      },
+      "alarm_d11140": {
+        "name": "Jednotka není zprovozněna"
+      },
+      "alarm_d11141": {
+        "name": "Chybí konfigurační soubor"
+      },
+      "alarm_d11142": {
+        "name": "Alternativní konfigurační soubor"
+      },
+      "alarm_d11143": {
+        "name": "Nedostatečné předehřátí"
+      },
+      "alarm_d11144": {
+        "name": "Nepovolená kombinace ohřívačů"
+      },
+      "alarm_d11145": {
+        "name": "Porucha manometru DP3"
+      },
+      "alarm_d11146": {
+        "name": "Porucha externího manometru"
+      },
+      "alarm_d11147": {
+        "name": "Porucha modulu RD5-K/1"
+      },
+      "alarm_d11148": {
+        "name": "Porucha modulu RD5-K/2"
+      },
+      "alarm_d11149": {
+        "name": "Odmrazování TČ"
+      },
+      "alarm_d11150": {
+        "name": "Porucha čidla TRk1 - Modul 1"
+      },
+      "alarm_d11151": {
+        "name": "Porucha čidla TRk2 - Modul 1"
+      },
+      "alarm_d11152": {
+        "name": "Porucha čidla TRk3 - Modul 1"
+      },
+      "alarm_d11153": {
+        "name": "Porucha čidla TRk4 - Modul 1"
+      },
+      "alarm_d11154": {
+        "name": "Porucha čidla TRk5 - Modul 1"
+      },
+      "alarm_d11155": {
+        "name": "Porucha čidla TRk1 - Modul 2"
+      },
+      "alarm_d11156": {
+        "name": "Porucha čidla TRk2 - Modul 2"
+      },
+      "alarm_d11157": {
+        "name": "Porucha čidla TRk3 - Modul 2"
+      },
+      "alarm_d11158": {
+        "name": "Porucha čidla TRk4 - Modul 2"
+      },
+      "alarm_d11159": {
+        "name": "Porucha čidla TRk5 - Modul 2"
+      },
+      "alarm_d11160": {
+        "name": "Probíhá update"
+      },
+      "alarm_d11161": {
+        "name": "Update skončil s chybou"
+      },
+      "alarm_d11162": {
+        "name": "Nepovolená konfigurace chlazení"
+      },
+      "alarm_d11163": {
+        "name": "Zkušební provoz aktivní"
+      },
+      "alarm_d11164": {
+        "name": "Zkušební provoz vypršel"
+      },
+      "alarm_d11165": {
+        "name": "Nouzový režim aktivní"
+      },
+      "alarm_d11166": {
+        "name": "Mrazová ochrana-kapilára"
+      },
+      "alarm_d11167": {
+        "name": "Konfigurace mrazové ochrany"
+      },
+      "alarm_d11168": {
+        "name": "Nedokončené učení jednotky"
+      },
+      "alarm_d11169": {
+        "name": "Porucha čidla T-ODA"
+      },
+      "alarm_d11170": {
+        "name": "Porucha čidla T-ETA/T-IDA"
+      },
+      "alarm_d11171": {
+        "name": "Chlazení není dostupné"
+      },
+      "alarm_d11172": {
+        "name": "Ohřev není k dispozici"
+      },
+      "alarm_d11173": {
+        "name": "Odpaření aktivní"
+      },
+      "alarm_d11174": {
+        "name": "Zvýšený výkon při zátopu"
+      },
+      "alarm_d11175": {
+        "name": "Nepovolené nastavení průtoků"
+      },
+      "alarm_d11183": {
+        "name": "Interval výměny filtru"
+      },
+      "alarm_d11184": {
+        "name": "Konfigurace testu filtru"
+      },
+      "alarm_d11185": {
+        "name": "Blokace chodu"
+      },
+      "alarm_d11188": {
+        "name": "Chyba komunikace s deskou RD5-TZ/RG"
+      },
+      "alarm_d11189": {
+        "name": "Maximální teplota T1/T2"
+      },
+      "alarm_d11190": {
+        "name": "Porucha čidla T1/RD5-TZ"
+      },
+      "alarm_d11191": {
+        "name": "Porucha čidla T2/RD5-TZ"
+      },
+      "alarm_d11192": {
+        "name": "Porucha čidla T3/RD5-TZ"
+      },
+      "alarm_d11193": {
+        "name": "Porucha čidla T4/RD5-TZ"
+      },
+      "alarm_d11194": {
+        "name": "Porucha čidla T5/RD5-TZ"
+      },
+      "alarm_d11195": {
+        "name": "Porucha čidla T7s/RD5-TZ"
+      },
+      "alarm_d11196": {
+        "name": "Interval výměny UV-C lamp"
+      },
+      "alarm_d11197": {
+        "name": "Nedostatečný výkon TČ"
       }
     },
     "select": {

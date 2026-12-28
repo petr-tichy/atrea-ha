@@ -37,7 +37,7 @@ to a new IP address without losing the entities.
 | poll   | default | requests | what                                                    |
 |--------|---------|----------|---------------------------------------------------------|
 | fast   | 30 s    | 8        | temperatures, air flows, outputs, control state, relays |
-| alarms | 60 s    | 1        | the alarm and warning bits (D11100-D11169, one block)   |
+| alarms | 60 s    | 2        | the alarm and warning bits (D11100-D11169, D11170-D11197) |
 | slow   | 300 s   | 9        | settings, season, diagnostic sensors                    |
 | clock  | 3600 s  | 1        | the unit's clock                                        |
 
@@ -47,12 +47,12 @@ its own entities unavailable; the first group has to answer for setup to succeed
 
 ## Entities
 
-52 are on by default, 27 more (raw diagnostics) are registered but disabled.
+135 are on by default (83 of them single alarm and warning bits), 27 more (raw diagnostics) are registered but disabled.
 
 | platform      | on by default                                                                                    |
 |---------------|--------------------------------------------------------------------------------------------------|
 | sensor        | five temperatures (outdoor, supply, extract, exhaust, indoor), outdoor-indoor difference, T-Ch, CO2 from IN1 and IN2, supply / extract / outdoor air flow (m³/h), heat recovery efficiency, forced state, current mode, zone and power, ventilation and circulation level, season, SB plus / minus output, regulation type, unit clock, active alarms |
-| binary_sensor | fan M1, fan M2, electric heater, heat pump, heat pump heating, heat pump cooling, STP contact, alarm, warning      |
+| binary_sensor | fan M1, fan M2, electric heater, heat pump, heat pump heating, heat pump cooling, STP contact, alarm, warning, and one per alarm / warning bit |
 | select        | requested mode, zone and power, season switching, and the control source of mode, power, target temperature and zone |
 | number        | target temperature, T-Ch diff, T-Ch offset, maximum supply air temperature, bivalence temperature, season switching temperature, filter change period |
 | switch        | unit lock                                                                                        |
@@ -64,7 +64,10 @@ T-CP, outdoor average) and the raw relays and digital inputs.
 
 "Active alarms" counts what is set; its attribute `alarms` names them (`alarm: Clogged
 filter`, with `D<address>` where the PDF has no name). "Alarm" and "Warning" are `problem`
-binary sensors.
+binary sensors that sum them up, and every bit also has its own `problem` binary sensor, for
+its history and for automations ("Filter replacement interval" is D11183). The bits
+D11170-D11197 are named only in the unit's web UI (one real unit answers them); on a unit that refuses them over Modbus
+their sensors are unavailable and the rest keeps working.
 
 ### Power depends on the regulation type
 
@@ -153,8 +156,7 @@ in manual control first.
 Not exposed on their own: the manual-value and request registers (`*_set`, `*_req`; the
 selects and numbers show whichever the control source makes the request, and `*_req` is
 never written), the unit time zone
-as a writable value, the unexplained register H10713, and the 16 alarm bits the PDF does
-not name beyond their address.
+as a writable value, and the unexplained register H10713.
 
 IN1 and IN2 both read 2.179 V on the unit this was written against, so the two CO2 sensors
 show the same value (440 ppm). That is what the unit reports.
@@ -193,7 +195,7 @@ integration.
 ```
 pip install -r requirements_test.txt        # on Python 3.14 or later
 pip install homeassistant==2026.11.0        # the test package pins 2026.10.4; ignore pip's warning
-pytest                                      # 178 tests, about 10 s
+pytest                                      # 183 tests, about 20 s
 ```
 
 The integration needs Home Assistant 2026.11, but the newest
@@ -217,6 +219,13 @@ latest, 0.13.375, is built for 2026.10.4), so it is installed over 2026.11.0 and
 import. Delete it once a matching release exists. A test cannot move the clock with
 `async_fire_time_changed`, which also fires the Modbus transport's own timers, so polling
 is checked by refreshing the coordinators.
+
+## To do
+
+- A "next filter change" date sensor. H10902 (low word) and H10903 (high word) look like that
+  date as a Unix timestamp: 18923 and 27476 give 2027-01-23 with a filter period of 90 days.
+  This is a guess, as neither the PDF nor the web UI files name them. Compare it with the date
+  in the web UI, or see whether it moves when a filter change is confirmed there.
 
 ## Layout
 

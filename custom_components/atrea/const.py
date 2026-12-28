@@ -19,7 +19,7 @@ DEFAULT_UNIT_ID = 1
 #: 0.24 s on the one unit this was developed against (see README).
 DEFAULT_FAST_INTERVAL = 30  # inputs_fast, outputs, control, io: 8 requests
 DEFAULT_SLOW_INTERVAL = 300  # settings, inputs_slow: 9 requests
-ALARMS_INTERVAL = 60  # 1 request
+ALARMS_INTERVAL = 60  # alarms, alarms_extra: 2 requests
 CLOCK_INTERVAL = 3600  # 1 request
 
 #: The unit's time-zone setting (H11400) as an IANA zone: the PDF's table, in its order.
